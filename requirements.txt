@@ -1,0 +1,23 @@
+# Scraping and data handling
+requests>=2.32.0
+beautifulsoup4>=4.12.0
+pandas>=2.2.0
+numpy>=1.26.0
+
+# Local semantic embeddings and persistent vector store
+sentence-transformers>=3.0.0
+chromadb>=0.5.0
+
+# Gemini API and environment variables
+google-genai>=1.0.0
+python-dotenv>=1.0.0
+
+# Local web interface (width="stretch" needs Streamlit 1.50+)
+streamlit>=1.50.0
+plotly>=5.20.0
+
+# Benchmark reports
+matplotlib>=3.8.0
+
+# Tests (optional)
+pytest>=8.0.0

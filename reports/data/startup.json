@@ -1,0 +1,18 @@
+{
+ "generated_at": "2026-11-25T20:26:09+00:00",
+ "environment": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "python": "3.14.5",
+  "cpu_count": null,
+  "ram_gb": null,
+  "torch": "2.15.0",
+  "sentence_transformers": "6.3.0",
+  "chromadb": "1.5.9",
+  "numpy": "2.5.5",
+  "scikit-learn": "1.9.1",
+  "streamlit": "1.67.0"
+ },
+ "server_ready_seconds": 2.24
+}

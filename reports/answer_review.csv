@@ -1,0 +1,91 @@
+﻿id,category,question,answer,expected_facts,cited_sources,auto_all_facts_correct,auto_refusal_correct,auto_unsupported_numbers,MANUAL_factually_correct (y/n),MANUAL_grounded_in_sources (y/n),MANUAL_citations_correct (y/n),MANUAL_notes
+Q01,population,"What is the population of India, and what date and source type are shown?","Based on the provided sources, the population figures for India are reported differently depending on the source used:
+
+* According to the population table source, India's population is 1,429,404,000, with an estimate or reference date of 1-Jul-26, described as an official projection [1].
+* According to the country article source, India's population grew to approximately 1.464 billion in 2025 [3].","1,429,404,000 | 1-Jul-26 | Official projection",[1] List of countries and dependencies by population (population-india); [3] India (article-india),True,True,,,,,
+Q02,population,"What population does the table give for China, and what percentage of the world is it?","Based on the population table source, China has a population of 1,404,890,000, which is 17% of the world population in the table [1]. The estimate or reference date for this figure is 31-Dec-25, described as an official estimate [1].","1,404,890,000 | 17% | 31-Dec-25",[1] List of countries and dependencies by population (population-china),True,True,,,,,
+Q03,population,What is the population estimate for the United States?,"Based on the provided sources, the population of the United States is given as follows:
+
+* According to the population table, the population is 341,784,857, which is an official estimate with a reference date of 1-Jul-25 [1].
+* According to the United States country article, the population exceeds 341 million [2].","341,784,857 | 1-Jul-25",[1] List of countries and dependencies by population (population-united-states); [2] United States (article-united-states),True,True,,,,,
+Q04,population,"What are the population, date, and estimate source for Indonesia?","For Indonesia, the evidence is as follows:
+
+* **Population table source:** The population is 290,125,073, with an estimate or reference date of 30-Jun-26, described as a national annual projection [1].
+* **Country article source:** Indonesia is noted as being home to over 290 million people [2].","290,125,073 | 30-Jun-26 | National annual projection",[1] List of countries and dependencies by population (population-indonesia); [2] Indonesia (article-indonesia),True,True,,,,,
+Q05,population,What population does the table list for Pakistan and what kind of figure is it?,"Based on the population table, Pakistan has a population of 241,499,431, and the figure is described as a 2023 census result with a reference date of 1-Mar-23 [1].","241,499,431 | 2023 census result",[1] List of countries and dependencies by population (population-pakistan),True,True,,,,,
+Q06,population,What is Nigeria's population according to the population table?,"According to the population table, Nigeria's population is 223,800,000 (official projection, with an estimate or reference date of 1-Jul-23) [1].","223,800,000 | 1-Jul-23",[1] List of countries and dependencies by population (population-nigeria),True,True,,,,,
+Q07,population,How many people does the table list for Brazil?,"The population table lists Brazil with a population of 214,211,951, based on an official estimate with a reference date of 1-Jul-26 [1].","214,211,951",[1] List of countries and dependencies by population (population-brazil),True,True,,,,,
+Q08,population,What is Japan's population in the table and when is the estimate dated?,"Based on the population table source, Japan's population is 122,690,000, described as a monthly national estimate with a reference date of 1-Oct-26 [1]. (Additionally, the country article source notes a population of almost 123 million as of 2026) [2].","122,690,000 | 1-Oct-26",[1] List of countries and dependencies by population (population-japan); [2] Japan (article-japan),True,True,,,,,
+Q09,population,Which country does the population page overview say is the most populous in the world?,"As of 2026, the population page overview states that the most populous country in the world is India [1].",India,[1] List of countries and dependencies by population (population-page-overview),True,True,,,,,
+Q10,description,What is the capital of Algeria?,The capital of Algeria is Algiers [1].,Algiers,[1] Algeria (article-algeria),True,True,,,,,
+Q11,description,What is the capital of Morocco?,The capital of Morocco is Rabat [1].,Rabat,[1] Morocco (article-morocco),True,True,,,,,
+Q12,description,"Which is the largest city of Nigeria, and what is its capital?",The largest city in Nigeria by population is Lagos [1]. The capital is Abuja [1].,Lagos | Abuja,[1] Nigeria (article-nigeria),True,True,,,,,
+Q13,description,Which country is described as the most populous country in Africa?,I cannot answer this from the scraped Wikipedia data.,most populous country in Africa,,False,False,,,,,
+Q14,description,Which country is described as the world's most sparsely populated sovereign state?,"Mongolia is described as the world's most sparsely populated sovereign state, with a population of 3.5 million (according to the Mongolia country article) [1].",most sparsely populated sovereign state,[1] Mongolia (article-mongolia),True,True,,,,,
+Q15,description,What is the capital of Iceland and what share of its residents live there?,"The capital of Iceland is Reykjavík [2]. According to the country article for Iceland, about 35% of the country's roughly 395,000 residents live in Reykjavík (excluding nearby towns/suburbs) [2].",Reykjavík | 35%,[2] Iceland (article-iceland),True,True,,,,,
+Q16,description,What is the capital and largest city of Ethiopia?,The national capital and largest city of Ethiopia is Addis Ababa [1].,Addis Ababa,[1] Ethiopia (article-ethiopia),True,True,,,,,
+Q17,description,How many administrative prefectures is Japan divided into?,Japan is divided into 47 administrative prefectures [2].,47 administrative prefectures,[2] Japan (article-japan),True,True,,,,,
+Q18,description,How many time zones does Russia span?,Russia spans eleven time zones [1].,eleven time zones,[1] Russia (article-russia),True,True,,,,,
+Q19,description,What is the official language of Brazil?,The official language of Brazil is Portuguese [1].,Portuguese,[1] Brazil (article-brazil),True,True,,,,,
+Q20,geography,Which countries share a land border with Switzerland?,"The countries that share a land border with Switzerland are:
+* Germany (to the north) [1]
+* France (to the west) [1]
+* Austria and Liechtenstein (to the east) [1, 3]
+* Italy (to the south) [1, 5]",Germany | France | Austria | Liechtenstein | Italy,[1] Switzerland (article-switzerland); [3] Liechtenstein (article-liechtenstein); [5] Italy (article-italy),True,True,,,,,
+Q21,geography,Which countries border Algeria?,"Based on the provided sources, Algeria is bordered by:
+* Tunisia to the northeast [1]
+* Libya to the east [1], [4] (Note: Source 4 mentions Morocco borders Algeria to the east, while Source 1 specifies Libya to the east and Morocco to the west)
+* Niger to the southeast [1]
+* Mali, Mauritania, and Western Sahara to the southwest [1] (Source 5 also notes Mauritania borders Algeria to the northeast)
+* Morocco to the west [1] (Source 4 notes Algeria borders Morocco to the east)
+* The Mediterranean Sea to the north [1]",Tunisia | Libya | Niger | Mali | Mauritania | Morocco,[1] Algeria (article-algeria); [4] Morocco (article-morocco),True,True,,,,,
+Q22,geography,Which seas border Japan?,"Based on the country article for Japan, it is bordered to the west by the Sea of Japan, to the north by the Sea of Okhotsk, and to the south by the East China Sea [1]. Additionally, the country article for North Korea states that its eastern border is defined by the Sea of Japan [6], and the Taiwan article mentions Taiwan lies to the southwest of Japan (with Japan to its northeast) between the East and South China Seas [5], but the specific seas bordering Japan are identified in the Japan country article as the Sea of Japan, the Sea of Okhotsk, and the East China Sea [1].",Sea of Japan | Sea of Okhotsk | East China Sea,[1] Japan (article-japan); [5] Taiwan (article-taiwan); [6] North Korea (article-north-korea),True,True,,,,,
+Q23,geography,Which landlocked country in East Asia is bordered by Russia to the north and China to the south?,I cannot answer this from the scraped Wikipedia data.,landlocked country in East Asia,,False,False,,,,,
+Q24,geography,Which three oceans does Canada extend between?,"Based on the country article for Canada, its ten provinces and three territories extend from the Atlantic Ocean to the Pacific Ocean and northward into the Arctic Ocean [1].",Atlantic Ocean | Pacific Ocean | Arctic Ocean,[1] Canada (article-canada),True,True,,,,,
+Q25,geography,Which country has eight of the world's ten highest mountains?,Nepal has eight of the world's ten highest mountains [2].,eight of the world's ten highest mountains,[2] Nepal (article-nepal),True,True,,,,,
+Q26,geography,Which gulf separates Egypt from Jordan and Saudi Arabia?,"The Gulf of Aqaba separates Egypt from Jordan and Saudi Arabia [1], [2], [3].",Gulf of Aqaba,[1] Saudi Arabia (article-saudi-arabia); [2] Jordan (article-jordan); [3] Egypt (article-egypt),True,True,,,,,
+Q27,multi_document,What are the capitals of Algeria and Morocco?,"The capital of Algeria is Algiers [1], and the capital of Morocco is Rabat [2].",Algiers | Rabat,[1] Algeria (article-algeria); [2] Morocco (article-morocco),True,True,,,,,
+Q28,multi_document,What populations does the table give for Algeria and Morocco?,"Based on the Wikipedia population table source, the figures are:
+* **Algeria:** 47,400,000, with an estimate or reference date of 1-Jan-25, described as a national annual projection [1].
+* **Morocco:** 37,254,695, with an estimate or reference date of 1-Jul-26, described as a national annual projection [2].","47,400,000 | 37,254,695",[1] List of countries and dependencies by population (population-algeria); [2] List of countries and dependencies by population (population-morocco),True,True,,,,,
+Q29,multi_document,"Which countries border Nigeria, and what is its population in the table?","Based on the provided sources:
+
+* **Countries that border Nigeria:** Niger (to the north) [2, 5], Chad (to the northeast) [2], Cameroon (to the east) [2], and Benin (to the west) [2, 4].
+* **Nigeria's population in the table:** According to the population table, Nigeria has a population of 223,800,000, which is an official projection with an estimate or reference date of 1-Jul-23 [1]. (Note: The country article for Nigeria mentions a population of more than 242 million [2].)","Niger | Chad | Cameroon | Benin | 223,800,000",[1] List of countries and dependencies by population (population-nigeria); [2] Nigeria (article-nigeria); [4] Benin (article-benin); [5] Niger (article-niger),True,True,,,,,
+Q30,multi_document,What are the capitals of Germany and France?,"The capital of Germany is Berlin [1], and the capital of France is Paris [4].",Berlin | Paris,[1] Germany (article-germany); [4] France (article-france),True,True,,,,,
+Q31,multi_document,What is Kenya's capital and its population in the table?,"Kenya's capital is Nairobi [2]. 
+
+According to the population table, Kenya's population is 54,227,015, which is an official projection with an estimate or reference date of 1-Jul-26 [1]. (Note: The country article also estimates the population as more than 54.2 million as of mid-2026 [2]).","Nairobi | 54,227,015",[1] List of countries and dependencies by population (population-kenya); [2] Kenya (article-kenya),True,True,,,,,
+Q32,comparison,Compare the populations of India and China using the figures in the dataset.,"Based on the dataset, the populations of India and China are as follows:
+
+* **India:** 
+  * According to the population table source, India has a population of 1,429,404,000 (described as an official projection with an estimate/reference date of 1-Jul-26) [1]. 
+  * According to the India country article, its population reached approximately 1.464 billion in 2025 [5].
+
+* **China:** 
+  * According to the population table source, China has a population of 1,404,890,000 (described as an official estimate with an estimate/reference date of 31-Dec-25) [2]. 
+  * According to the China country article, its population exceeds 1.4 billion (representing 17% of the world's population) [3].
+
+Additionally, the page overview notes that as of 2026, India is the most populous country in the world, followed closely by China, with both exceeding 1.4 billion [6].","1,429,404,000 | 1,404,890,000",[1] List of countries and dependencies by population (population-india); [2] List of countries and dependencies by population (population-china); [3] China (article-china); [5] India (article-india); [6] List of countries and dependencies by population (population-page-overview),True,True,,,,,
+Q33,comparison,"Which is more populous according to the table, Brazil or Russia?","According to the Wikipedia population table, Brazil is more populous than Russia, with an official estimate of 214,211,951 as of 1-Jul-26 [1], compared to Russia's official estimate of 146,028,325 as of 1-Jan-25 [2].","214,211,951 | 146,028,325",[1] List of countries and dependencies by population (population-brazil); [2] List of countries and dependencies by population (population-russia),True,True,,,,,
+Q34,comparison,Compare the table populations of Nigeria and Pakistan.,"Based on the Wikipedia population table:
+* **Nigeria** has a population of 223,800,000 (official projection, dated 1-Jul-23) [1].
+* **Pakistan** has a population of 241,499,431 (2023 census result, dated 1-Mar-23) [2].","223,800,000 | 241,499,431",[1] List of countries and dependencies by population (population-nigeria); [2] List of countries and dependencies by population (population-pakistan),True,True,,,,,
+Q35,comparison,"Which has the larger population in the table, Germany or France?","Based on the population table sources, Germany has a population of 83,298,787 (national quarterly estimate as of 30-Jun-26) [1], and France has a population of 69,081,996 (yearly national estimate as of 1-Jan-26) [2]. Therefore, Germany has the larger population in the table [1], [2].","83,298,787 | 69,081,996",[1] List of countries and dependencies by population (population-germany); [2] List of countries and dependencies by population (population-france),True,True,,,,,
+Q36,comparison,Compare Egypt and Ethiopia: which has more people in the table?,"Based on the Wikipedia population table source, Ethiopia has a population of 111,652,998 (national annual projection as of 1-Jul-25) [2], while Egypt has a population of 108,613,296 (official estimate as of 1-Jan-26) [1]. Therefore, Ethiopia has more people in the table [1], [2]. 
+
+*(Note: The country articles provide different population figures—around 138 million for Ethiopia as of 2026 [3] and over 107 million for Egypt [4]—but the population table sources are specifically cited here to answer which has more people in the table).*","108,613,296 | 111,652,998",[1] List of countries and dependencies by population (population-egypt); [2] List of countries and dependencies by population (population-ethiopia); [3] Ethiopia (article-ethiopia); [4] Egypt (article-egypt),True,True,,,,,
+Q37,comparison,"According to the articles, is Australia or Canada larger by area?","Based on the provided sources, Canada is the second-largest country by total area [2], while Australia has a land area of 7,688,287 km2 (2,968,464 sq mi) and is the sixth-largest country in the world [1].",sixth-largest country in the world | second-largest country by total area,[1] Australia (article-australia); [2] Canada (article-canada),True,True,,,,,
+Q38,follow_up,And what is its capital?,"Based on the provided sources, the capital of Algeria is Algiers [2].",Algiers,[2] Algeria (article-algeria),True,True,,,,,
+Q39,follow_up,Which countries does it border?,Mongolia is bordered by Russia to the north and China to the south [1].,Russia | China,[1] Mongolia (article-mongolia),True,True,,,,,
+Q40,follow_up,What seas surround it?,I cannot answer this from the scraped Wikipedia data.,Sea of Japan | East China Sea,,False,False,,,,,
+Q41,out_of_scope,What is the weather forecast for Tokyo tomorrow?,I cannot answer this from the scraped Wikipedia data.,,,,True,,,,,
+Q42,out_of_scope,What time does the Louvre museum open on Sunday?,I cannot answer this from the scraped Wikipedia data.,,,,True,,,,,
+Q43,out_of_scope,Who won the 2018 FIFA World Cup?,I cannot answer this from the scraped Wikipedia data.,,,,True,,,,,
+Q44,out_of_scope,What is the current euro to US dollar exchange rate?,I cannot answer this from the scraped Wikipedia data.,,,,True,,,,,
+Q45,out_of_scope,Write a Python function that sorts a list of numbers.,I cannot answer this from the scraped Wikipedia data.,,,,True,,,,,
+Q46,out_of_scope,What was the population of France in 1900?,I cannot answer this from the scraped Wikipedia data.,,,,True,,,,,
+Q47,out_of_scope,What is the GDP of Brazil?,I cannot answer this from the scraped Wikipedia data.,,,,True,,,,,
+Q48,out_of_scope,What is the population of Narnia?,I cannot answer this from the scraped Wikipedia data.,,,,True,,,,,
+Q49,out_of_scope,How tall is the Eiffel Tower?,I cannot answer this from the scraped Wikipedia data.,,,,True,,,,,
+Q50,out_of_scope,Who invented the telephone?,I cannot answer this from the scraped Wikipedia data.,,,,True,,,,,

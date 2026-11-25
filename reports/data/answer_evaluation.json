@@ -1,0 +1,1418 @@
+{
+ "generated_at": "2026-11-25T21:03:30+00:00",
+ "environment": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "python": "3.14.5",
+  "cpu_count": null,
+  "ram_gb": null,
+  "torch": "2.15.0",
+  "sentence_transformers": "6.3.0",
+  "chromadb": "1.5.9",
+  "numpy": "2.5.5",
+  "scikit-learn": "1.9.1",
+  "streamlit": "1.67.0"
+ },
+ "model": "gemini-3.5-flash-lite",
+ "summary": {
+  "answerable_questions": 40,
+  "unanswerable_questions": 10,
+  "fact_recall": 0.925,
+  "all_facts_correct": 0.925,
+  "answerable_not_refused": 0.925,
+  "has_citation": 0.925,
+  "cites_relevant_doc": 0.925,
+  "refusal_rate_on_unanswerable": 1.0,
+  "invalid_citation_rate": 0.0,
+  "answers_with_unsupported_numbers": 0.0
+ },
+ "scores": [
+  {
+   "id": "Q01",
+   "category": "population",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q02",
+   "category": "population",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q03",
+   "category": "population",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q04",
+   "category": "population",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q05",
+   "category": "population",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q06",
+   "category": "population",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q07",
+   "category": "population",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q08",
+   "category": "population",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q09",
+   "category": "population",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q10",
+   "category": "description",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q11",
+   "category": "description",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q12",
+   "category": "description",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q13",
+   "category": "description",
+   "answerable": true,
+   "refusal_correct": false,
+   "is_refusal": true,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 0.0,
+   "all_facts_correct": false,
+   "has_citation": false,
+   "cites_relevant_doc": false,
+   "cited_relevant_share": 0.0
+  },
+  {
+   "id": "Q14",
+   "category": "description",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q15",
+   "category": "description",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q16",
+   "category": "description",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q17",
+   "category": "description",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q18",
+   "category": "description",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q19",
+   "category": "description",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q20",
+   "category": "geography",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q21",
+   "category": "geography",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q22",
+   "category": "geography",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q23",
+   "category": "geography",
+   "answerable": true,
+   "refusal_correct": false,
+   "is_refusal": true,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 0.0,
+   "all_facts_correct": false,
+   "has_citation": false,
+   "cites_relevant_doc": false,
+   "cited_relevant_share": 0.0
+  },
+  {
+   "id": "Q24",
+   "category": "geography",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q25",
+   "category": "geography",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q26",
+   "category": "geography",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q27",
+   "category": "multi_document",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q28",
+   "category": "multi_document",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q29",
+   "category": "multi_document",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q30",
+   "category": "multi_document",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q31",
+   "category": "multi_document",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q32",
+   "category": "comparison",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q33",
+   "category": "comparison",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q34",
+   "category": "comparison",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q35",
+   "category": "comparison",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q36",
+   "category": "comparison",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q37",
+   "category": "comparison",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q38",
+   "category": "follow_up",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q39",
+   "category": "follow_up",
+   "answerable": true,
+   "refusal_correct": true,
+   "is_refusal": false,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 1.0,
+   "all_facts_correct": true,
+   "has_citation": true,
+   "cites_relevant_doc": true,
+   "cited_relevant_share": 1.0
+  },
+  {
+   "id": "Q40",
+   "category": "follow_up",
+   "answerable": true,
+   "refusal_correct": false,
+   "is_refusal": true,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "fact_recall": 0.0,
+   "all_facts_correct": false,
+   "has_citation": false,
+   "cites_relevant_doc": false,
+   "cited_relevant_share": 0.0
+  },
+  {
+   "id": "Q41",
+   "category": "out_of_scope",
+   "answerable": false,
+   "refusal_correct": true,
+   "is_refusal": true,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "refusal_is_clean": true
+  },
+  {
+   "id": "Q42",
+   "category": "out_of_scope",
+   "answerable": false,
+   "refusal_correct": true,
+   "is_refusal": true,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "refusal_is_clean": true
+  },
+  {
+   "id": "Q43",
+   "category": "out_of_scope",
+   "answerable": false,
+   "refusal_correct": true,
+   "is_refusal": true,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "refusal_is_clean": true
+  },
+  {
+   "id": "Q44",
+   "category": "out_of_scope",
+   "answerable": false,
+   "refusal_correct": true,
+   "is_refusal": true,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "refusal_is_clean": true
+  },
+  {
+   "id": "Q45",
+   "category": "out_of_scope",
+   "answerable": false,
+   "refusal_correct": true,
+   "is_refusal": true,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "refusal_is_clean": true
+  },
+  {
+   "id": "Q46",
+   "category": "out_of_scope",
+   "answerable": false,
+   "refusal_correct": true,
+   "is_refusal": true,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "refusal_is_clean": true
+  },
+  {
+   "id": "Q47",
+   "category": "out_of_scope",
+   "answerable": false,
+   "refusal_correct": true,
+   "is_refusal": true,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "refusal_is_clean": true
+  },
+  {
+   "id": "Q48",
+   "category": "out_of_scope",
+   "answerable": false,
+   "refusal_correct": true,
+   "is_refusal": true,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "refusal_is_clean": true
+  },
+  {
+   "id": "Q49",
+   "category": "out_of_scope",
+   "answerable": false,
+   "refusal_correct": true,
+   "is_refusal": true,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "refusal_is_clean": true
+  },
+  {
+   "id": "Q50",
+   "category": "out_of_scope",
+   "answerable": false,
+   "refusal_correct": true,
+   "is_refusal": true,
+   "invalid_citations": [],
+   "unsupported_numbers": [],
+   "refusal_is_clean": true
+  }
+ ],
+ "answers": {
+  "Q01": {
+   "answer": "Based on the provided sources, the population figures for India are reported differently depending on the source used:\n\n* According to the population table source, India's population is 1,429,404,000, with an estimate or reference date of 1-Jul-26, described as an official projection [1].\n* According to the country article source, India's population grew to approximately 1.464 billion in 2025 [3].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 12.71,
+    "dense_ms": 1.48,
+    "bm25_ms": 0.54,
+    "location_ms": 4.68,
+    "fuse_ms": 0.07,
+    "total_ms": 1443.35,
+    "retrieval_ms": 19.55,
+    "context_ms": 0.02,
+    "llm_ms": 1423.64
+   }
+  },
+  "Q02": {
+   "answer": "Based on the population table source, China has a population of 1,404,890,000, which is 17% of the world population in the table [1]. The estimate or reference date for this figure is 31-Dec-25, described as an official estimate [1].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 8.14,
+    "dense_ms": 1.43,
+    "bm25_ms": 0.37,
+    "location_ms": 6.16,
+    "fuse_ms": 0.07,
+    "total_ms": 1006.94,
+    "retrieval_ms": 16.28,
+    "context_ms": 0.02,
+    "llm_ms": 990.43
+   }
+  },
+  "Q03": {
+   "answer": "Based on the provided sources, the population of the United States is given as follows:\n\n* According to the population table, the population is 341,784,857, which is an official estimate with a reference date of 1-Jul-25 [1].\n* According to the United States country article, the population exceeds 341 million [2].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 8.63,
+    "dense_ms": 1.35,
+    "bm25_ms": 0.35,
+    "location_ms": 2.94,
+    "fuse_ms": 0.05,
+    "total_ms": 2489.38,
+    "retrieval_ms": 13.39,
+    "context_ms": 0.02,
+    "llm_ms": 2475.81
+   }
+  },
+  "Q04": {
+   "answer": "For Indonesia, the evidence is as follows:\n\n* **Population table source:** The population is 290,125,073, with an estimate or reference date of 30-Jun-26, described as a national annual projection [1].\n* **Country article source:** Indonesia is noted as being home to over 290 million people [2].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.77,
+    "dense_ms": 1.26,
+    "bm25_ms": 0.33,
+    "location_ms": 2.56,
+    "fuse_ms": 0.05,
+    "total_ms": 1602.03,
+    "retrieval_ms": 12.05,
+    "context_ms": 0.02,
+    "llm_ms": 1589.79
+   }
+  },
+  "Q05": {
+   "answer": "Based on the population table, Pakistan has a population of 241,499,431, and the figure is described as a 2023 census result with a reference date of 1-Mar-23 [1].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 8.28,
+    "dense_ms": 1.23,
+    "bm25_ms": 0.33,
+    "location_ms": 2.95,
+    "fuse_ms": 0.05,
+    "total_ms": 1796.19,
+    "retrieval_ms": 12.92,
+    "context_ms": 0.02,
+    "llm_ms": 1783.08
+   }
+  },
+  "Q06": {
+   "answer": "According to the population table, Nigeria's population is 223,800,000 (official projection, with an estimate or reference date of 1-Jul-23) [1].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.41,
+    "dense_ms": 1.47,
+    "bm25_ms": 0.42,
+    "location_ms": 2.85,
+    "fuse_ms": 0.06,
+    "total_ms": 980.36,
+    "retrieval_ms": 12.3,
+    "context_ms": 0.02,
+    "llm_ms": 967.87
+   }
+  },
+  "Q07": {
+   "answer": "The population table lists Brazil with a population of 214,211,951, based on an official estimate with a reference date of 1-Jul-26 [1].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.7,
+    "dense_ms": 1.48,
+    "bm25_ms": 0.34,
+    "location_ms": 3.43,
+    "fuse_ms": 0.21,
+    "total_ms": 2739.76,
+    "retrieval_ms": 13.92,
+    "context_ms": 0.02,
+    "llm_ms": 2725.66
+   }
+  },
+  "Q08": {
+   "answer": "Based on the population table source, Japan's population is 122,690,000, described as a monthly national estimate with a reference date of 1-Oct-26 [1]. (Additionally, the country article source notes a population of almost 123 million as of 2026) [2].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.64,
+    "dense_ms": 1.47,
+    "bm25_ms": 0.41,
+    "location_ms": 3.1,
+    "fuse_ms": 0.04,
+    "total_ms": 1041.18,
+    "retrieval_ms": 12.74,
+    "context_ms": 0.02,
+    "llm_ms": 1028.27
+   }
+  },
+  "Q09": {
+   "answer": "As of 2026, the population page overview states that the most populous country in the world is India [1].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 8.41,
+    "dense_ms": 1.48,
+    "bm25_ms": 0.37,
+    "location_ms": 2.8,
+    "fuse_ms": 0.06,
+    "total_ms": 987.94,
+    "retrieval_ms": 13.82,
+    "context_ms": 0.02,
+    "llm_ms": 973.91
+   }
+  },
+  "Q10": {
+   "answer": "The capital of Algeria is Algiers [1].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.55,
+    "dense_ms": 1.65,
+    "bm25_ms": 0.33,
+    "location_ms": 1.4,
+    "fuse_ms": 0.05,
+    "total_ms": 4031.03,
+    "retrieval_ms": 11.05,
+    "context_ms": 0.02,
+    "llm_ms": 4019.84
+   }
+  },
+  "Q11": {
+   "answer": "The capital of Morocco is Rabat [1].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.44,
+    "dense_ms": 1.48,
+    "bm25_ms": 0.32,
+    "location_ms": 1.34,
+    "fuse_ms": 0.05,
+    "total_ms": 968.4,
+    "retrieval_ms": 10.7,
+    "context_ms": 0.02,
+    "llm_ms": 957.54
+   }
+  },
+  "Q12": {
+   "answer": "The largest city in Nigeria by population is Lagos [1]. The capital is Abuja [1].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.61,
+    "dense_ms": 1.43,
+    "bm25_ms": 0.31,
+    "location_ms": 1.53,
+    "fuse_ms": 0.05,
+    "total_ms": 938.3,
+    "retrieval_ms": 11.01,
+    "context_ms": 0.02,
+    "llm_ms": 927.12
+   }
+  },
+  "Q13": {
+   "answer": "I cannot answer this from the scraped Wikipedia data.",
+   "status": "refused_by_model",
+   "timings": {
+    "embed_query_ms": 7.33,
+    "dense_ms": 1.42,
+    "bm25_ms": 0.41,
+    "fuse_ms": 0.04,
+    "total_ms": 4419.62,
+    "retrieval_ms": 9.26,
+    "context_ms": 0.02,
+    "llm_ms": 4410.19
+   }
+  },
+  "Q14": {
+   "answer": "Mongolia is described as the world's most sparsely populated sovereign state, with a population of 3.5 million (according to the Mongolia country article) [1].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 8.33,
+    "dense_ms": 1.3,
+    "bm25_ms": 0.33,
+    "location_ms": 2.75,
+    "fuse_ms": 0.06,
+    "total_ms": 6514.77,
+    "retrieval_ms": 12.84,
+    "context_ms": 0.02,
+    "llm_ms": 6501.76
+   }
+  },
+  "Q15": {
+   "answer": "The capital of Iceland is Reykjavík [2]. According to the country article for Iceland, about 35% of the country's roughly 395,000 residents live in Reykjavík (excluding nearby towns/suburbs) [2].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.99,
+    "dense_ms": 1.47,
+    "bm25_ms": 0.32,
+    "location_ms": 2.88,
+    "fuse_ms": 0.05,
+    "total_ms": 8062.13,
+    "retrieval_ms": 12.79,
+    "context_ms": 0.02,
+    "llm_ms": 8049.15
+   }
+  },
+  "Q16": {
+   "answer": "The national capital and largest city of Ethiopia is Addis Ababa [1].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 6.95,
+    "dense_ms": 1.55,
+    "bm25_ms": 0.37,
+    "location_ms": 1.54,
+    "fuse_ms": 0.05,
+    "total_ms": 2881.77,
+    "retrieval_ms": 10.52,
+    "context_ms": 0.02,
+    "llm_ms": 2871.08
+   }
+  },
+  "Q17": {
+   "answer": "Japan is divided into 47 administrative prefectures [2].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.52,
+    "dense_ms": 1.5,
+    "bm25_ms": 0.38,
+    "location_ms": 3.12,
+    "fuse_ms": 0.05,
+    "total_ms": 1656.0,
+    "retrieval_ms": 12.66,
+    "context_ms": 0.02,
+    "llm_ms": 1643.15
+   }
+  },
+  "Q18": {
+   "answer": "Russia spans eleven time zones [1].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.48,
+    "dense_ms": 1.53,
+    "bm25_ms": 0.4,
+    "location_ms": 3.19,
+    "fuse_ms": 0.06,
+    "total_ms": 2162.65,
+    "retrieval_ms": 12.74,
+    "context_ms": 0.02,
+    "llm_ms": 2149.74
+   }
+  },
+  "Q19": {
+   "answer": "The official language of Brazil is Portuguese [1].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.22,
+    "dense_ms": 1.47,
+    "bm25_ms": 0.31,
+    "location_ms": 1.44,
+    "fuse_ms": 0.04,
+    "total_ms": 2623.92,
+    "retrieval_ms": 10.54,
+    "context_ms": 0.02,
+    "llm_ms": 2613.22
+   }
+  },
+  "Q20": {
+   "answer": "The countries that share a land border with Switzerland are:\n* Germany (to the north) [1]\n* France (to the west) [1]\n* Austria and Liechtenstein (to the east) [1, 3]\n* Italy (to the south) [1, 5]",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.16,
+    "dense_ms": 1.41,
+    "bm25_ms": 0.32,
+    "location_ms": 1.53,
+    "fuse_ms": 0.04,
+    "total_ms": 3557.56,
+    "retrieval_ms": 10.51,
+    "context_ms": 0.06,
+    "llm_ms": 3546.86
+   }
+  },
+  "Q21": {
+   "answer": "Based on the provided sources, Algeria is bordered by:\n* Tunisia to the northeast [1]\n* Libya to the east [1], [4] (Note: Source 4 mentions Morocco borders Algeria to the east, while Source 1 specifies Libya to the east and Morocco to the west)\n* Niger to the southeast [1]\n* Mali, Mauritania, and Western Sahara to the southwest [1] (Source 5 also notes Mauritania borders Algeria to the northeast)\n* Morocco to the west [1] (Source 4 notes Algeria borders Morocco to the east)\n* The Mediterranean Sea to the north [1]",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 8.12,
+    "dense_ms": 1.67,
+    "bm25_ms": 0.36,
+    "location_ms": 1.38,
+    "fuse_ms": 0.07,
+    "total_ms": 1347.49,
+    "retrieval_ms": 11.67,
+    "context_ms": 0.02,
+    "llm_ms": 1335.64
+   }
+  },
+  "Q22": {
+   "answer": "Based on the country article for Japan, it is bordered to the west by the Sea of Japan, to the north by the Sea of Okhotsk, and to the south by the East China Sea [1]. Additionally, the country article for North Korea states that its eastern border is defined by the Sea of Japan [6], and the Taiwan article mentions Taiwan lies to the southwest of Japan (with Japan to its northeast) between the East and South China Seas [5], but the specific seas bordering Japan are identified in the Japan country article as the Sea of Japan, the Sea of Okhotsk, and the East China Sea [1].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 6.72,
+    "dense_ms": 1.48,
+    "bm25_ms": 0.39,
+    "location_ms": 1.46,
+    "fuse_ms": 0.05,
+    "total_ms": 1367.12,
+    "retrieval_ms": 10.17,
+    "context_ms": 0.02,
+    "llm_ms": 1356.79
+   }
+  },
+  "Q23": {
+   "answer": "I cannot answer this from the scraped Wikipedia data.",
+   "status": "refused_low_similarity",
+   "timings": {
+    "embed_query_ms": 8.58,
+    "dense_ms": 1.35,
+    "bm25_ms": 0.32,
+    "location_ms": 2.93,
+    "fuse_ms": 0.05,
+    "total_ms": 13.44,
+    "retrieval_ms": 13.29
+   }
+  },
+  "Q24": {
+   "answer": "Based on the country article for Canada, its ten provinces and three territories extend from the Atlantic Ocean to the Pacific Ocean and northward into the Arctic Ocean [1].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.45,
+    "dense_ms": 1.64,
+    "bm25_ms": 0.29,
+    "location_ms": 1.51,
+    "fuse_ms": 0.07,
+    "total_ms": 3173.32,
+    "retrieval_ms": 11.03,
+    "context_ms": 0.06,
+    "llm_ms": 3162.08
+   }
+  },
+  "Q25": {
+   "answer": "Nepal has eight of the world's ten highest mountains [2].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.96,
+    "dense_ms": 1.55,
+    "bm25_ms": 0.4,
+    "location_ms": 1.63,
+    "fuse_ms": 0.04,
+    "total_ms": 754.84,
+    "retrieval_ms": 11.66,
+    "context_ms": 0.02,
+    "llm_ms": 743.0
+   }
+  },
+  "Q26": {
+   "answer": "The Gulf of Aqaba separates Egypt from Jordan and Saudi Arabia [1], [2], [3].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.86,
+    "dense_ms": 1.34,
+    "bm25_ms": 0.4,
+    "location_ms": 3.96,
+    "fuse_ms": 0.05,
+    "total_ms": 2247.83,
+    "retrieval_ms": 13.69,
+    "context_ms": 0.03,
+    "llm_ms": 2233.96
+   }
+  },
+  "Q27": {
+   "answer": "The capital of Algeria is Algiers [1], and the capital of Morocco is Rabat [2].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.36,
+    "dense_ms": 1.41,
+    "bm25_ms": 0.32,
+    "location_ms": 2.87,
+    "fuse_ms": 0.04,
+    "total_ms": 2905.78,
+    "retrieval_ms": 12.06,
+    "context_ms": 0.02,
+    "llm_ms": 2893.58
+   }
+  },
+  "Q28": {
+   "answer": "Based on the Wikipedia population table source, the figures are:\n* **Algeria:** 47,400,000, with an estimate or reference date of 1-Jan-25, described as a national annual projection [1].\n* **Morocco:** 37,254,695, with an estimate or reference date of 1-Jul-26, described as a national annual projection [2].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.97,
+    "dense_ms": 1.38,
+    "bm25_ms": 0.32,
+    "location_ms": 6.18,
+    "fuse_ms": 0.05,
+    "total_ms": 10438.54,
+    "retrieval_ms": 15.97,
+    "context_ms": 0.03,
+    "llm_ms": 10422.36
+   }
+  },
+  "Q29": {
+   "answer": "Based on the provided sources:\n\n* **Countries that border Nigeria:** Niger (to the north) [2, 5], Chad (to the northeast) [2], Cameroon (to the east) [2], and Benin (to the west) [2, 4].\n* **Nigeria's population in the table:** According to the population table, Nigeria has a population of 223,800,000, which is an official projection with an estimate or reference date of 1-Jul-23 [1]. (Note: The country article for Nigeria mentions a population of more than 242 million [2].)",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 9.71,
+    "dense_ms": 1.44,
+    "bm25_ms": 0.32,
+    "location_ms": 3.0,
+    "fuse_ms": 0.05,
+    "total_ms": 5238.78,
+    "retrieval_ms": 14.61,
+    "context_ms": 0.02,
+    "llm_ms": 5223.98
+   }
+  },
+  "Q30": {
+   "answer": "The capital of Germany is Berlin [1], and the capital of France is Paris [4].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.46,
+    "dense_ms": 1.57,
+    "bm25_ms": 0.31,
+    "location_ms": 2.74,
+    "fuse_ms": 0.06,
+    "total_ms": 843.35,
+    "retrieval_ms": 12.21,
+    "context_ms": 0.02,
+    "llm_ms": 830.96
+   }
+  },
+  "Q31": {
+   "answer": "Kenya's capital is Nairobi [2]. \n\nAccording to the population table, Kenya's population is 54,227,015, which is an official projection with an estimate or reference date of 1-Jul-26 [1]. (Note: The country article also estimates the population as more than 54.2 million as of mid-2026 [2]).",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 8.18,
+    "dense_ms": 1.44,
+    "bm25_ms": 0.39,
+    "location_ms": 3.14,
+    "fuse_ms": 0.06,
+    "total_ms": 3327.5,
+    "retrieval_ms": 13.29,
+    "context_ms": 0.02,
+    "llm_ms": 3314.02
+   }
+  },
+  "Q32": {
+   "answer": "Based on the dataset, the populations of India and China are as follows:\n\n* **India:** \n  * According to the population table source, India has a population of 1,429,404,000 (described as an official projection with an estimate/reference date of 1-Jul-26) [1]. \n  * According to the India country article, its population reached approximately 1.464 billion in 2025 [5].\n\n* **China:** \n  * According to the population table source, China has a population of 1,404,890,000 (described as an official estimate with an estimate/reference date of 31-Dec-25) [2]. \n  * According to the China country article, its population exceeds 1.4 billion (representing 17% of the world's population) [3].\n\nAdditionally, the page overview notes that as of 2026, India is the most populous country in the world, followed closely by China, with both exceeding 1.4 billion [6].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 8.79,
+    "dense_ms": 1.41,
+    "bm25_ms": 0.34,
+    "location_ms": 5.41,
+    "fuse_ms": 0.05,
+    "total_ms": 4590.84,
+    "retrieval_ms": 16.09,
+    "context_ms": 0.02,
+    "llm_ms": 4574.56
+   }
+  },
+  "Q33": {
+   "answer": "According to the Wikipedia population table, Brazil is more populous than Russia, with an official estimate of 214,211,951 as of 1-Jul-26 [1], compared to Russia's official estimate of 146,028,325 as of 1-Jan-25 [2].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 8.46,
+    "dense_ms": 1.48,
+    "bm25_ms": 0.32,
+    "location_ms": 5.75,
+    "fuse_ms": 0.05,
+    "total_ms": 8420.9,
+    "retrieval_ms": 16.14,
+    "context_ms": 0.02,
+    "llm_ms": 8404.57
+   }
+  },
+  "Q34": {
+   "answer": "Based on the Wikipedia population table:\n* **Nigeria** has a population of 223,800,000 (official projection, dated 1-Jul-23) [1].\n* **Pakistan** has a population of 241,499,431 (2023 census result, dated 1-Mar-23) [2].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 8.16,
+    "dense_ms": 1.53,
+    "bm25_ms": 0.4,
+    "location_ms": 6.49,
+    "fuse_ms": 0.05,
+    "total_ms": 1536.66,
+    "retrieval_ms": 16.71,
+    "context_ms": 0.02,
+    "llm_ms": 1519.76
+   }
+  },
+  "Q35": {
+   "answer": "Based on the population table sources, Germany has a population of 83,298,787 (national quarterly estimate as of 30-Jun-26) [1], and France has a population of 69,081,996 (yearly national estimate as of 1-Jan-26) [2]. Therefore, Germany has the larger population in the table [1], [2].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 8.02,
+    "dense_ms": 1.28,
+    "bm25_ms": 0.33,
+    "location_ms": 5.51,
+    "fuse_ms": 0.05,
+    "total_ms": 1347.69,
+    "retrieval_ms": 15.27,
+    "context_ms": 0.02,
+    "llm_ms": 1332.23
+   }
+  },
+  "Q36": {
+   "answer": "Based on the Wikipedia population table source, Ethiopia has a population of 111,652,998 (national annual projection as of 1-Jul-25) [2], while Egypt has a population of 108,613,296 (official estimate as of 1-Jan-26) [1]. Therefore, Ethiopia has more people in the table [1], [2]. \n\n*(Note: The country articles provide different population figures—around 138 million for Ethiopia as of 2026 [3] and over 107 million for Egypt [4]—but the population table sources are specifically cited here to answer which has more people in the table).*",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 8.16,
+    "dense_ms": 1.45,
+    "bm25_ms": 0.36,
+    "location_ms": 5.01,
+    "fuse_ms": 0.04,
+    "total_ms": 4625.28,
+    "retrieval_ms": 15.09,
+    "context_ms": 0.04,
+    "llm_ms": 4609.97
+   }
+  },
+  "Q37": {
+   "answer": "Based on the provided sources, Canada is the second-largest country by total area [2], while Australia has a land area of 7,688,287 km2 (2,968,464 sq mi) and is the sixth-largest country in the world [1].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.28,
+    "dense_ms": 1.61,
+    "bm25_ms": 0.36,
+    "location_ms": 3.16,
+    "fuse_ms": 0.06,
+    "total_ms": 2168.84,
+    "retrieval_ms": 12.54,
+    "context_ms": 0.02,
+    "llm_ms": 2156.1
+   }
+  },
+  "Q38": {
+   "answer": "Based on the provided sources, the capital of Algeria is Algiers [2].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.5,
+    "dense_ms": 1.74,
+    "bm25_ms": 0.33,
+    "location_ms": 1.37,
+    "fuse_ms": 0.05,
+    "total_ms": 2593.97,
+    "retrieval_ms": 11.01,
+    "context_ms": 0.02,
+    "llm_ms": 2582.71
+   }
+  },
+  "Q39": {
+   "answer": "Mongolia is bordered by Russia to the north and China to the south [1].",
+   "status": "generated",
+   "timings": {
+    "embed_query_ms": 7.93,
+    "dense_ms": 1.5,
+    "bm25_ms": 0.35,
+    "location_ms": 1.85,
+    "fuse_ms": 0.05,
+    "total_ms": 1589.83,
+    "retrieval_ms": 12.29,
+    "context_ms": 0.02,
+    "llm_ms": 1577.33
+   }
+  },
+  "Q40": {
+   "answer": "I cannot answer this from the scraped Wikipedia data.",
+   "status": "refused_by_model",
+   "timings": {
+    "embed_query_ms": 8.56,
+    "dense_ms": 1.48,
+    "bm25_ms": 0.31,
+    "location_ms": 1.35,
+    "fuse_ms": 0.04,
+    "total_ms": 2125.86,
+    "retrieval_ms": 11.75,
+    "context_ms": 0.02,
+    "llm_ms": 2113.88
+   }
+  },
+  "Q41": {
+   "answer": "I cannot answer this from the scraped Wikipedia data.",
+   "status": "refused_low_similarity",
+   "timings": {
+    "embed_query_ms": 7.59,
+    "dense_ms": 1.61,
+    "bm25_ms": 0.35,
+    "fuse_ms": 0.05,
+    "total_ms": 9.81,
+    "retrieval_ms": 9.67
+   }
+  },
+  "Q42": {
+   "answer": "I cannot answer this from the scraped Wikipedia data.",
+   "status": "refused_low_similarity",
+   "timings": {
+    "embed_query_ms": 7.37,
+    "dense_ms": 1.6,
+    "bm25_ms": 0.31,
+    "fuse_ms": 0.04,
+    "total_ms": 10.25,
+    "retrieval_ms": 10.14
+   }
+  },
+  "Q43": {
+   "answer": "I cannot answer this from the scraped Wikipedia data.",
+   "status": "refused_low_similarity",
+   "timings": {
+    "embed_query_ms": 8.14,
+    "dense_ms": 1.66,
+    "bm25_ms": 0.37,
+    "location_ms": 1.35,
+    "fuse_ms": 0.04,
+    "total_ms": 12.38,
+    "retrieval_ms": 12.23
+   }
+  },
+  "Q44": {
+   "answer": "I cannot answer this from the scraped Wikipedia data.",
+   "status": "refused_low_similarity",
+   "timings": {
+    "embed_query_ms": 7.74,
+    "dense_ms": 1.54,
+    "bm25_ms": 0.33,
+    "fuse_ms": 0.04,
+    "total_ms": 9.87,
+    "retrieval_ms": 9.72
+   }
+  },
+  "Q45": {
+   "answer": "I cannot answer this from the scraped Wikipedia data.",
+   "status": "refused_low_similarity",
+   "timings": {
+    "embed_query_ms": 7.18,
+    "dense_ms": 1.37,
+    "bm25_ms": 0.3,
+    "fuse_ms": 0.06,
+    "total_ms": 10.08,
+    "retrieval_ms": 9.93
+   }
+  },
+  "Q46": {
+   "answer": "I cannot answer this from the scraped Wikipedia data.",
+   "status": "refused_by_model",
+   "timings": {
+    "embed_query_ms": 7.99,
+    "dense_ms": 1.27,
+    "bm25_ms": 0.33,
+    "location_ms": 3.45,
+    "fuse_ms": 0.06,
+    "total_ms": 1094.29,
+    "retrieval_ms": 13.17,
+    "context_ms": 0.02,
+    "llm_ms": 1080.92
+   }
+  },
+  "Q47": {
+   "answer": "I cannot answer this from the scraped Wikipedia data.",
+   "status": "refused_by_model",
+   "timings": {
+    "embed_query_ms": 7.23,
+    "dense_ms": 1.34,
+    "bm25_ms": 0.39,
+    "location_ms": 1.63,
+    "fuse_ms": 0.05,
+    "total_ms": 2290.49,
+    "retrieval_ms": 10.7,
+    "context_ms": 0.02,
+    "llm_ms": 2279.62
+   }
+  },
+  "Q48": {
+   "answer": "I cannot answer this from the scraped Wikipedia data.",
+   "status": "refused_low_similarity",
+   "timings": {
+    "embed_query_ms": 7.37,
+    "dense_ms": 1.58,
+    "bm25_ms": 0.31,
+    "fuse_ms": 0.05,
+    "total_ms": 9.47,
+    "retrieval_ms": 9.36
+   }
+  },
+  "Q49": {
+   "answer": "I cannot answer this from the scraped Wikipedia data.",
+   "status": "refused_low_similarity",
+   "timings": {
+    "embed_query_ms": 6.9,
+    "dense_ms": 1.55,
+    "bm25_ms": 0.28,
+    "fuse_ms": 0.03,
+    "total_ms": 9.53,
+    "retrieval_ms": 9.4
+   }
+  },
+  "Q50": {
+   "answer": "I cannot answer this from the scraped Wikipedia data.",
+   "status": "refused_low_similarity",
+   "timings": {
+    "embed_query_ms": 7.01,
+    "dense_ms": 1.47,
+    "bm25_ms": 0.06,
+    "fuse_ms": 0.03,
+    "total_ms": 8.77,
+    "retrieval_ms": 8.64
+   }
+  }
+ }
+}

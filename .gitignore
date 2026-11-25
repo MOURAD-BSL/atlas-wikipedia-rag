@@ -1,0 +1,16 @@
+﻿.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+vector_store/
+vector_store_backups/
+backups/
+experiments/indexes/
+*.building/
+.streamlit/secrets.toml

@@ -1,0 +1,7 @@
+{
+ "minilm|recursive-150-30-hdr": {
+  "threshold": 0.5437,
+  "auroc": 0.8975,
+  "data_sha256": "77a2951309f3f9a555bb0f9c9d73495f00f1f6e24e713d1e0fc166c06863fe72"
+ }
+}

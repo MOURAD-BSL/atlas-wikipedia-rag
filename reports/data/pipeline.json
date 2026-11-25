@@ -1,0 +1,45 @@
+{
+ "generated_at": "2026-11-25T20:25:54+00:00",
+ "environment": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "python": "3.14.5",
+  "cpu_count": null,
+  "ram_gb": null,
+  "torch": "2.15.0",
+  "sentence_transformers": "6.3.0",
+  "chromadb": "1.5.9",
+  "numpy": "2.5.5",
+  "scikit-learn": "1.9.1",
+  "streamlit": "1.67.0"
+ },
+ "index": "C:\\Users\\asus\\OneDrive\\Desktop\\Wikipedia_RAG_Challenge2\\vector_store",
+ "library_import_seconds": 8.584,
+ "chatbot_init_seconds": 0.596,
+ "embedding_model_load_seconds": 0.277,
+ "index_open_and_bm25_seconds": 0.317,
+ "chunks": 1180,
+ "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+ "chunking": "recursive-150-30",
+ "first_query_cold_ms": 23.98,
+ "retrieval_warm": {
+  "n": 150,
+  "mean_ms": 13.08,
+  "median_ms": 12.59,
+  "p95_ms": 18.65
+ },
+ "stage_median_ms": {
+  "embed_query_ms": 7.72,
+  "dense_ms": 1.541,
+  "bm25_ms": 0.358,
+  "location_ms": 3.159,
+  "fuse_ms": 0.054,
+  "total_ms": 12.585,
+  "context_ms": 0.023
+ },
+ "gemini": {
+  "status": "skipped",
+  "reason": "GEMINI_API_KEY not set or network unavailable"
+ }
+}

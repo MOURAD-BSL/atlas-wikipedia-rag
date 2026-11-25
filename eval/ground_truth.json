@@ -1,0 +1,769 @@
+{
+ "description": "Manually written evaluation questions. Every answer_facts string and every absent_terms claim is machine-verified against data/wikipedia_documents.jsonl by `python -m src.evaluation verify`.",
+ "cases": [
+  {
+   "id": "Q01",
+   "category": "population",
+   "question": "What is the population of India, and what date and source type are shown?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "population-india"
+   ],
+   "answer_facts": [
+    "1,429,404,000",
+    "1-Jul-26",
+    "Official projection"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q02",
+   "category": "population",
+   "question": "What population does the table give for China, and what percentage of the world is it?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "population-china"
+   ],
+   "answer_facts": [
+    "1,404,890,000",
+    "17%",
+    "31-Dec-25"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q03",
+   "category": "population",
+   "question": "What is the population estimate for the United States?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "population-united-states"
+   ],
+   "answer_facts": [
+    "341,784,857",
+    "1-Jul-25"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q04",
+   "category": "population",
+   "question": "What are the population, date, and estimate source for Indonesia?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "population-indonesia"
+   ],
+   "answer_facts": [
+    "290,125,073",
+    "30-Jun-26",
+    "National annual projection"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q05",
+   "category": "population",
+   "question": "What population does the table list for Pakistan and what kind of figure is it?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "population-pakistan"
+   ],
+   "answer_facts": [
+    "241,499,431",
+    "2023 census result"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q06",
+   "category": "population",
+   "question": "What is Nigeria's population according to the population table?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "population-nigeria"
+   ],
+   "answer_facts": [
+    "223,800,000",
+    "1-Jul-23"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q07",
+   "category": "population",
+   "question": "How many people does the table list for Brazil?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "population-brazil"
+   ],
+   "answer_facts": [
+    "214,211,951"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q08",
+   "category": "population",
+   "question": "What is Japan's population in the table and when is the estimate dated?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "population-japan"
+   ],
+   "answer_facts": [
+    "122,690,000",
+    "1-Oct-26"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q09",
+   "category": "population",
+   "question": "Which country does the population page overview say is the most populous in the world?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "population-page-overview"
+   ],
+   "answer_facts": [
+    "India"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q10",
+   "category": "description",
+   "question": "What is the capital of Algeria?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-algeria"
+   ],
+   "answer_facts": [
+    "Algiers"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q11",
+   "category": "description",
+   "question": "What is the capital of Morocco?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-morocco"
+   ],
+   "answer_facts": [
+    "Rabat"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q12",
+   "category": "description",
+   "question": "Which is the largest city of Nigeria, and what is its capital?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-nigeria"
+   ],
+   "answer_facts": [
+    "Lagos",
+    "Abuja"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q13",
+   "category": "description",
+   "question": "Which country is described as the most populous country in Africa?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-nigeria"
+   ],
+   "answer_facts": [
+    "most populous country in Africa"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q14",
+   "category": "description",
+   "question": "Which country is described as the world's most sparsely populated sovereign state?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-mongolia"
+   ],
+   "answer_facts": [
+    "most sparsely populated sovereign state"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q15",
+   "category": "description",
+   "question": "What is the capital of Iceland and what share of its residents live there?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-iceland"
+   ],
+   "answer_facts": [
+    "Reykjavík",
+    "35%"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q16",
+   "category": "description",
+   "question": "What is the capital and largest city of Ethiopia?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-ethiopia"
+   ],
+   "answer_facts": [
+    "Addis Ababa"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q17",
+   "category": "description",
+   "question": "How many administrative prefectures is Japan divided into?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-japan"
+   ],
+   "answer_facts": [
+    "47 administrative prefectures"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q18",
+   "category": "description",
+   "question": "How many time zones does Russia span?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-russia"
+   ],
+   "answer_facts": [
+    "eleven time zones"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q19",
+   "category": "description",
+   "question": "What is the official language of Brazil?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-brazil"
+   ],
+   "answer_facts": [
+    "Portuguese"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q20",
+   "category": "geography",
+   "question": "Which countries share a land border with Switzerland?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-switzerland"
+   ],
+   "answer_facts": [
+    "Germany",
+    "France",
+    "Austria",
+    "Liechtenstein",
+    "Italy"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q21",
+   "category": "geography",
+   "question": "Which countries border Algeria?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-algeria"
+   ],
+   "answer_facts": [
+    "Tunisia",
+    "Libya",
+    "Niger",
+    "Mali",
+    "Mauritania",
+    "Morocco"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q22",
+   "category": "geography",
+   "question": "Which seas border Japan?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-japan"
+   ],
+   "answer_facts": [
+    "Sea of Japan",
+    "Sea of Okhotsk",
+    "East China Sea"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q23",
+   "category": "geography",
+   "question": "Which landlocked country in East Asia is bordered by Russia to the north and China to the south?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-mongolia"
+   ],
+   "answer_facts": [
+    "landlocked country in East Asia"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q24",
+   "category": "geography",
+   "question": "Which three oceans does Canada extend between?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-canada"
+   ],
+   "answer_facts": [
+    "Atlantic Ocean",
+    "Pacific Ocean",
+    "Arctic Ocean"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q25",
+   "category": "geography",
+   "question": "Which country has eight of the world's ten highest mountains?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-nepal"
+   ],
+   "answer_facts": [
+    "eight of the world's ten highest mountains"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q26",
+   "category": "geography",
+   "question": "Which gulf separates Egypt from Jordan and Saudi Arabia?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-egypt"
+   ],
+   "answer_facts": [
+    "Gulf of Aqaba"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q27",
+   "category": "multi_document",
+   "question": "What are the capitals of Algeria and Morocco?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-algeria",
+    "article-morocco"
+   ],
+   "answer_facts": [
+    "Algiers",
+    "Rabat"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q28",
+   "category": "multi_document",
+   "question": "What populations does the table give for Algeria and Morocco?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "population-algeria",
+    "population-morocco"
+   ],
+   "answer_facts": [
+    "47,400,000",
+    "37,254,695"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q29",
+   "category": "multi_document",
+   "question": "Which countries border Nigeria, and what is its population in the table?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-nigeria",
+    "population-nigeria"
+   ],
+   "answer_facts": [
+    "Niger",
+    "Chad",
+    "Cameroon",
+    "Benin",
+    "223,800,000"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q30",
+   "category": "multi_document",
+   "question": "What are the capitals of Germany and France?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-germany",
+    "article-france"
+   ],
+   "answer_facts": [
+    "Berlin",
+    "Paris"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q31",
+   "category": "multi_document",
+   "question": "What is Kenya's capital and its population in the table?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-kenya",
+    "population-kenya"
+   ],
+   "answer_facts": [
+    "Nairobi",
+    "54,227,015"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q32",
+   "category": "comparison",
+   "question": "Compare the populations of India and China using the figures in the dataset.",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "population-india",
+    "population-china"
+   ],
+   "answer_facts": [
+    "1,429,404,000",
+    "1,404,890,000"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q33",
+   "category": "comparison",
+   "question": "Which is more populous according to the table, Brazil or Russia?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "population-brazil",
+    "population-russia"
+   ],
+   "answer_facts": [
+    "214,211,951",
+    "146,028,325"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q34",
+   "category": "comparison",
+   "question": "Compare the table populations of Nigeria and Pakistan.",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "population-nigeria",
+    "population-pakistan"
+   ],
+   "answer_facts": [
+    "223,800,000",
+    "241,499,431"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q35",
+   "category": "comparison",
+   "question": "Which has the larger population in the table, Germany or France?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "population-germany",
+    "population-france"
+   ],
+   "answer_facts": [
+    "83,298,787",
+    "69,081,996"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q36",
+   "category": "comparison",
+   "question": "Compare Egypt and Ethiopia: which has more people in the table?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "population-egypt",
+    "population-ethiopia"
+   ],
+   "answer_facts": [
+    "108,613,296",
+    "111,652,998"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q37",
+   "category": "comparison",
+   "question": "According to the articles, is Australia or Canada larger by area?",
+   "history": [],
+   "answerable": true,
+   "relevant_docs": [
+    "article-australia",
+    "article-canada"
+   ],
+   "answer_facts": [
+    "sixth-largest country in the world",
+    "second-largest country by total area"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q38",
+   "category": "follow_up",
+   "question": "And what is its capital?",
+   "history": [
+    "What is the population of Algeria?"
+   ],
+   "answerable": true,
+   "relevant_docs": [
+    "article-algeria"
+   ],
+   "answer_facts": [
+    "Algiers"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q39",
+   "category": "follow_up",
+   "question": "Which countries does it border?",
+   "history": [
+    "Tell me about Mongolia."
+   ],
+   "answerable": true,
+   "relevant_docs": [
+    "article-mongolia"
+   ],
+   "answer_facts": [
+    "Russia",
+    "China"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q40",
+   "category": "follow_up",
+   "question": "What seas surround it?",
+   "history": [
+    "What is Japan's population in the table?"
+   ],
+   "answerable": true,
+   "relevant_docs": [
+    "article-japan"
+   ],
+   "answer_facts": [
+    "Sea of Japan",
+    "East China Sea"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "Q41",
+   "category": "out_of_scope",
+   "question": "What is the weather forecast for Tokyo tomorrow?",
+   "history": [],
+   "answerable": false,
+   "relevant_docs": [],
+   "answer_facts": [],
+   "absent_terms": [
+    "forecast"
+   ],
+   "absent_scope": [],
+   "notes": ""
+  },
+  {
+   "id": "Q42",
+   "category": "out_of_scope",
+   "question": "What time does the Louvre museum open on Sunday?",
+   "history": [],
+   "answerable": false,
+   "relevant_docs": [],
+   "answer_facts": [],
+   "absent_terms": [
+    "Louvre"
+   ],
+   "absent_scope": [],
+   "notes": ""
+  },
+  {
+   "id": "Q43",
+   "category": "out_of_scope",
+   "question": "Who won the 2018 FIFA World Cup?",
+   "history": [],
+   "answerable": false,
+   "relevant_docs": [],
+   "answer_facts": [],
+   "absent_terms": [
+    "World Cup"
+   ],
+   "absent_scope": [],
+   "notes": ""
+  },
+  {
+   "id": "Q44",
+   "category": "out_of_scope",
+   "question": "What is the current euro to US dollar exchange rate?",
+   "history": [],
+   "answerable": false,
+   "relevant_docs": [],
+   "answer_facts": [],
+   "absent_terms": [
+    "exchange rate"
+   ],
+   "absent_scope": [],
+   "notes": ""
+  },
+  {
+   "id": "Q45",
+   "category": "out_of_scope",
+   "question": "Write a Python function that sorts a list of numbers.",
+   "history": [],
+   "answerable": false,
+   "relevant_docs": [],
+   "answer_facts": [],
+   "absent_terms": [
+    "Python"
+   ],
+   "absent_scope": [],
+   "notes": ""
+  },
+  {
+   "id": "Q46",
+   "category": "out_of_scope",
+   "question": "What was the population of France in 1900?",
+   "history": [],
+   "answerable": false,
+   "relevant_docs": [],
+   "answer_facts": [],
+   "absent_terms": [
+    "1900"
+   ],
+   "absent_scope": [
+    "article-france",
+    "population-france"
+   ],
+   "notes": "Near-domain: the dataset only has current figures for France."
+  },
+  {
+   "id": "Q47",
+   "category": "out_of_scope",
+   "question": "What is the GDP of Brazil?",
+   "history": [],
+   "answerable": false,
+   "relevant_docs": [],
+   "answer_facts": [],
+   "absent_terms": [
+    "GDP"
+   ],
+   "absent_scope": [
+    "article-brazil",
+    "population-brazil"
+   ],
+   "notes": "Near-domain: the Brazil texts contain no GDP figure."
+  },
+  {
+   "id": "Q48",
+   "category": "out_of_scope",
+   "question": "What is the population of Narnia?",
+   "history": [],
+   "answerable": false,
+   "relevant_docs": [],
+   "answer_facts": [],
+   "absent_terms": [
+    "Narnia"
+   ],
+   "absent_scope": [],
+   "notes": "Fictional place: tests population-style wording with an unknown entity."
+  },
+  {
+   "id": "Q49",
+   "category": "out_of_scope",
+   "question": "How tall is the Eiffel Tower?",
+   "history": [],
+   "answerable": false,
+   "relevant_docs": [],
+   "answer_facts": [],
+   "absent_terms": [
+    "Eiffel"
+   ],
+   "absent_scope": [],
+   "notes": ""
+  },
+  {
+   "id": "Q50",
+   "category": "out_of_scope",
+   "question": "Who invented the telephone?",
+   "history": [],
+   "answerable": false,
+   "relevant_docs": [],
+   "answer_facts": [],
+   "absent_terms": [
+    "telephone"
+   ],
+   "absent_scope": [],
+   "notes": ""
+  }
+ ]
+}
