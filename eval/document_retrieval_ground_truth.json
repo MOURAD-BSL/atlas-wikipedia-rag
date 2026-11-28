@@ -1,0 +1,48 @@
+{
+  "dataset_id": "atlas-document-retrieval-smoke-v1",
+  "description": "Small synthetic, hand-labeled fixture for exercising collection ingestion and document-level retrieval metrics. It is not a representative quality benchmark.",
+  "documents": [
+    {
+      "source_id": "neural_networks",
+      "filename": "neural_networks.txt",
+      "text": "A neural network contains layers of connected nodes. Each node applies weights and an activation function. During training, backpropagation updates weights to reduce prediction error."
+    },
+    {
+      "source_id": "hybrid_retrieval",
+      "filename": "hybrid_retrieval.txt",
+      "text": "Hybrid retrieval combines dense semantic vector search with BM25 keyword ranking. Reciprocal Rank Fusion merges ranked result lists so complementary searches contribute evidence."
+    },
+    {
+      "source_id": "recommendation_metrics",
+      "filename": "recommendation_metrics.txt",
+      "text": "A recommender can use content-based filtering and user preference profiles. Precision at K, Recall at K, and normalized discounted cumulative gain evaluate ranked recommendations."
+    },
+    {
+      "source_id": "data_analysis",
+      "filename": "data_analysis.txt",
+      "text": "Exploratory data analysis uses Pandas to profile rows, identify missing values, summarize distributions, calculate correlations, detect outliers, and visualize patterns."
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "neural_layers",
+      "question": "What happens to weights during neural network training?",
+      "relevant_sources": ["neural_networks"]
+    },
+    {
+      "query_id": "fusion",
+      "question": "How does reciprocal rank fusion combine semantic and keyword search?",
+      "relevant_sources": ["hybrid_retrieval"]
+    },
+    {
+      "query_id": "ranked_recommendations",
+      "question": "Which metrics evaluate the order of recommended items?",
+      "relevant_sources": ["recommendation_metrics"]
+    },
+    {
+      "query_id": "missing_and_correlated",
+      "question": "How can Pandas find missing values, correlations, and outliers?",
+      "relevant_sources": ["data_analysis"]
+    }
+  ]
+}

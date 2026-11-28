@@ -1,0 +1,58 @@
+{
+  "dataset_id": "atlas-data-analysis-agent-smoke-v1",
+  "description": "Synthetic hand-authored tasks and rows for checking Data Analysis Agent intent/tool routing. Contains no real user data.",
+  "cases": [
+    {
+      "case_id": "missing-values",
+      "question": "Which columns have missing values?",
+      "rows": [
+        {"sales": 10, "marketing": 1, "region": "A"},
+        {"sales": 20, "marketing": null, "region": "B"},
+        {"sales": 30, "marketing": 3, "region": "A"}
+      ],
+      "expected": {"intent": "missing_values", "action": "missing_value_summary", "status": "completed"}
+    },
+    {
+      "case_id": "correlation",
+      "question": "What numeric factors correlate?",
+      "rows": [
+        {"sales": 10, "marketing": 1},
+        {"sales": 20, "marketing": 2},
+        {"sales": 30, "marketing": 3}
+      ],
+      "expected": {"intent": "correlation", "action": "correlation_analysis", "status": "completed"}
+    },
+    {
+      "case_id": "outlier-scan",
+      "question": "Are there unusual values?",
+      "rows": [
+        {"sales": 1},
+        {"sales": 2},
+        {"sales": 2},
+        {"sales": 3},
+        {"sales": 100}
+      ],
+      "expected": {"intent": "outliers", "action": "iqr_outlier_scan", "status": "completed"}
+    },
+    {
+      "case_id": "numeric-summary",
+      "question": "What is the average sales?",
+      "rows": [
+        {"sales": 100},
+        {"sales": 200},
+        {"sales": 300}
+      ],
+      "expected": {"intent": "numeric_summary", "action": "numeric_column_summary", "status": "completed"}
+    },
+    {
+      "case_id": "unsupported-forecast",
+      "question": "Predict next month's sales",
+      "rows": [
+        {"sales": 100},
+        {"sales": 200},
+        {"sales": 300}
+      ],
+      "expected": {"intent": "unsupported", "action": "unsupported_request", "status": "unsupported"}
+    }
+  ]
+}

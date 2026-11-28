@@ -16,7 +16,7 @@ from __future__ import annotations
 import os
 import time
 from dataclasses import dataclass
-from typing import Any, Sequence
+from typing import Any, Protocol, Sequence
 
 import numpy as np
 
@@ -35,6 +35,21 @@ class EmbeddingSpec:
     default_threshold: float = 0.25  # starting refusal threshold; calibrate per model!
     threshold_calibrated: bool = False
     note: str = ""
+
+
+class EmbeddingProvider(Protocol):
+    """Interface consumed by indexing and retrieval, independent of model vendor."""
+
+    spec: EmbeddingSpec
+
+    @property
+    def dim(self) -> int: ...
+
+    def load(self) -> "EmbeddingProvider": ...
+
+    def encode_passages(self, texts: Sequence[str], batch_size: int = 32) -> np.ndarray: ...
+
+    def encode_queries(self, texts: Sequence[str], batch_size: int = 32) -> np.ndarray: ...
 
 
 SPECS: dict[str, EmbeddingSpec] = {

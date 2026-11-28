@@ -14,8 +14,22 @@ import streamlit as st
 from src import config
 from src.indexing import MANIFEST_NAME, read_manifest
 
-TYPE_LABELS = {"population_table": "Population table", "country_article": "Country article", "page_overview": "Page overview"}
-TYPE_COLORS = {"population_table": "#2f6f9f", "country_article": "#1f8a5b", "page_overview": "#c9792a"}
+TYPE_LABELS = {
+    "population_table": "Population table", "country_article": "Country article", "page_overview": "Page overview",
+    "text": "Text file", "markdown": "Markdown", "csv": "CSV dataset", "pdf": "PDF",
+    "docx": "Word document", "xlsx": "Excel workbook", "image_ocr": "Image OCR text",
+    "audio_transcript": "Audio transcript",
+    "audio_observation": "Audio transcription and summary",
+    "audio_excerpt": "Audio transcript excerpt",
+    "video_analysis": "Video analysis and transcript",
+    "video_observation": "Video observation",
+    "video_scene": "Video scene notes",
+    "video_transcript_excerpt": "Video transcript excerpt",
+}
+TYPE_COLORS = {
+    "population_table": "#2f6f9f", "country_article": "#1f8a5b", "page_overview": "#c9792a",
+    "image_ocr": "#7356a8",
+}
 CHART_COLORS = ["#1f8a5b", "#2f6f9f", "#c9792a", "#7a5aa6", "#8a8f98"]
 
 _CSS = """

@@ -17,11 +17,11 @@ from typing import Any, Callable
 from src import config
 from src.config import REFUSAL
 from src.data import file_sha256
-from src.embeddings import SPECS, Embedder, get_embedder
+from src.embeddings import SPECS, EmbeddingProvider, get_embedder
 from src.evaluation import verify_citations
 from src.indexing import manifest_embedding_spec, open_collection, read_manifest
-from src.llm import GeminiGenerator, LLMError, make_prompt
-from src.retrieval import Retriever, resolve_followup
+from src.llm import GeminiGenerator, LLMError, TextGenerationProvider, make_prompt
+from src.retrieval import Retriever, VectorCollection, resolve_followup
 
 __all__ = ["WikipediaRAGChatbot", "REFUSAL"]
 
@@ -29,7 +29,13 @@ __all__ = ["WikipediaRAGChatbot", "REFUSAL"]
 class WikipediaRAGChatbot:
     """Loads the persistent index once and answers questions with citations."""
 
-    def __init__(self, store_path: Path | None = None, generator: Any | None = None, embedder: Embedder | None = None) -> None:
+    def __init__(
+        self,
+        store_path: Path | None = None,
+        generator: TextGenerationProvider | None = None,
+        embedder: EmbeddingProvider | None = None,
+        collection: VectorCollection | None = None,
+    ) -> None:
         self.store_path = Path(store_path or config.VECTOR_STORE_PATH)
         self.manifest = read_manifest(self.store_path)
         if not self.store_path.exists() or not self.manifest:
@@ -53,7 +59,9 @@ class WikipediaRAGChatbot:
 
         t0 = time.perf_counter()
         try:
-            collection = open_collection(self.store_path, self.manifest.get("collection_name", config.COLLECTION_NAME))
+            collection = collection if collection is not None else open_collection(
+                self.store_path, self.manifest.get("collection_name", config.COLLECTION_NAME),
+            )
         except Exception as error:
             raise RuntimeError("The Chroma collection was not found. Run `python build_index.py --rebuild`.") from error
         self.retriever = Retriever(collection, self.embedder, cache_size=config.RETRIEVAL_CACHE_SIZE)
@@ -88,7 +96,7 @@ class WikipediaRAGChatbot:
             pass
 
     @staticmethod
-    def _make_generator() -> GeminiGenerator | None:
+    def _make_generator() -> TextGenerationProvider | None:
         api_key = os.getenv("GEMINI_API_KEY", "").strip()
         if not api_key or api_key.casefold() in {"your_gemini_api_key_here", "your_api_key_here"}:
             return None
@@ -223,7 +231,7 @@ def main() -> None:
         chatbot = WikipediaRAGChatbot()
     except Exception as error:
         raise SystemExit(str(error)) from error
-    print("Atlas - Wikipedia RAG Chatbot")
+    print("ATLAS | Agentic, Multimodal Knowledge & Intelligence Platform")
     if not chatbot.llm_available:
         print("(GEMINI_API_KEY not set: showing retrieved passages only.)")
     print("Ask questions about the scraped Wikipedia data. Type 'exit' to stop.\n")

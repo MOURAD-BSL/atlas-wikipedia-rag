@@ -1,0 +1,36 @@
+services:
+  atlas:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      ATLAS_VECTOR_STORE: /var/lib/atlas/wikipedia_vectors
+      ATLAS_METADATA_DB: /var/lib/atlas/atlas_metadata.sqlite3
+      ATLAS_KNOWLEDGE_VECTOR_STORE: /var/lib/atlas/knowledge_vectors
+      ATLAS_DOCUMENT_STORE: /var/lib/atlas/knowledge_documents
+      HF_HOME: /home/atlas/.cache/huggingface
+      XDG_CACHE_HOME: /home/atlas/.cache
+      TORCH_HOME: /home/atlas/.cache/torch
+      TESSDATA_PREFIX: /usr/share/tesseract-ocr/5/tessdata
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - atlas_data:/var/lib/atlas
+      - atlas_home:/home/atlas/.cache
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=1g,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+    mem_limit: ${ATLAS_CONTAINER_MEMORY:-8g}
+    cpus: ${ATLAS_CONTAINER_CPUS:-4}
+
+volumes:
+  atlas_data:
+  atlas_home:

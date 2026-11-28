@@ -1,0 +1,27 @@
+{
+  "dataset_id": "atlas-recommendation-smoke-v1",
+  "description": "Synthetic, hand-labeled recommendation fixture. It reuses the four documents from document_retrieval_ground_truth.json and contains no user behavior or personal data; results are pipeline smoke measurements only.",
+  "source_dataset": "document_retrieval_ground_truth.json",
+  "profiles": [
+    {
+      "profile_id": "semantic-and-keyword-retrieval",
+      "interests": ["neural network training", "semantic vectors", "BM25 keyword ranking"],
+      "relevant_items": ["neural_networks", "hybrid_retrieval"]
+    },
+    {
+      "profile_id": "recommendation-and-ranking",
+      "interests": ["content-based filtering", "precision at K", "hybrid retrieval"],
+      "relevant_items": ["recommendation_metrics", "hybrid_retrieval"]
+    },
+    {
+      "profile_id": "statistics-and-visualization",
+      "interests": ["Pandas profiling", "correlations", "outlier detection"],
+      "relevant_items": ["data_analysis"]
+    },
+    {
+      "profile_id": "learning-models",
+      "interests": ["neural network layers", "backpropagation", "prediction error"],
+      "relevant_items": ["neural_networks"]
+    }
+  ]
+}

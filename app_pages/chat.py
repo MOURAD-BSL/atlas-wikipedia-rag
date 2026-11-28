@@ -16,6 +16,12 @@ SUGGESTIONS = [
     ("Countries bordering Switzerland", "Which countries border Switzerland?"),
     ("Out-of-scope test: Tokyo weather", "What is the weather forecast for Tokyo tomorrow?"),
 ]
+REFUSAL_SUGGESTIONS = [
+    ("Compare India and China", "Compare the populations of India and China using the figures in the dataset."),
+    ("Capital of Algeria", "What is the capital of Algeria?"),
+    ("Countries bordering Switzerland", "Which countries border Switzerland?"),
+    ("Population of Japan", "What is the population of Japan, and what date and source type are shown?"),
+]
 
 for key, default in (("messages", []), ("rag_history", []), ("pending_question", "")):
     st.session_state.setdefault(key, default)
@@ -58,9 +64,21 @@ def render_message(message: dict, index: int) -> None:
             return
         result = message["result"]
         if result["status"] in ("refused_low_similarity", "refused_by_model"):
-            why = ("No passage in the knowledge base was similar enough to the question."
-                   if result["status"] == "refused_low_similarity" else "The retrieved passages do not contain the answer.")
-            st.info(f"**{message['content']}**\n\n{why} Atlas only answers from the scraped Wikipedia data.")
+            st.info(
+                "I couldn’t find enough evidence about that in my current Wikipedia knowledge base, "
+                "so I don’t want to guess. I can help with country facts such as capitals, borders, "
+                "and population figures. Try one of these:"
+            )
+            columns = st.columns(2)
+            for position, (label, suggestion) in enumerate(REFUSAL_SUGGESTIONS):
+                if columns[position % 2].button(
+                    label,
+                    key=f"refusal_suggestion_{index}_{position}",
+                    width="stretch",
+                    help=suggestion,
+                ):
+                    st.session_state.pending_question = suggestion
+                    st.rerun()
         else:
             st.markdown(message["content"])
         for warning in result.get("warnings", []):

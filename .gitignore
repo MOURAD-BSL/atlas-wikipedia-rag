@@ -13,4 +13,10 @@ vector_store_backups/
 backups/
 experiments/indexes/
 *.building/
+data/atlas_metadata.sqlite3
+data/atlas_metadata.sqlite3-shm
+data/atlas_metadata.sqlite3-wal
+data/atlas_metadata.sqlite3-journal
+data/knowledge_documents/
+data/knowledge_vectors/
 .streamlit/secrets.toml

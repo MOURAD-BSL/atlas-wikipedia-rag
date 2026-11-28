@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "dataset_id": "atlas-recommendation-smoke-v1",
+  "dataset_sha256": "bd4c6a729869f4d82850dbd18de592d271734bf0228831d1a6724fb4da9314a6",
+  "dataset_description": "Synthetic, hand-labeled recommendation fixture. It reuses the four documents from document_retrieval_ground_truth.json and contains no user behavior or personal data; results are pipeline smoke measurements only.",
+  "document_count": 4,
+  "profile_count": 4,
+  "embedding_key": "hashing",
+  "embedding_model": "offline/hashing-bow",
+  "embedding_note": "NOT a semantic model. Stateless hashed bag-of-words used for offline tests and as a lexical baseline.",
+  "retrieval_k": 3,
+  "measured_at": "2026-11-28T00:00:19+00:00",
+  "results_by_mode": {
+    "dense": {
+      "mean_metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "ndcg_at_k": 1.0,
+        "catalog_coverage": 0.4375,
+        "topic_diversity": 0.4167
+      },
+      "per_profile": [
+        {
+          "profile_id": "semantic-and-keyword-retrieval",
+          "ranked_items": [
+            "hybrid_retrieval",
+            "neural_networks"
+          ],
+          "relevant_items": [
+            "hybrid_retrieval",
+            "neural_networks"
+          ],
+          "metrics": {
+            "precision_at_k": 0.6667,
+            "recall_at_k": 1.0,
+            "ndcg_at_k": 1.0,
+            "catalog_coverage": 0.5,
+            "topic_diversity": 1.0
+          }
+        },
+        {
+          "profile_id": "recommendation-and-ranking",
+          "ranked_items": [
+            "recommendation_metrics",
+            "hybrid_retrieval",
+            "neural_networks"
+          ],
+          "relevant_items": [
+            "hybrid_retrieval",
+            "recommendation_metrics"
+          ],
+          "metrics": {
+            "precision_at_k": 0.6667,
+            "recall_at_k": 1.0,
+            "ndcg_at_k": 1.0,
+            "catalog_coverage": 0.75,
+            "topic_diversity": 0.6667
+          }
+        },
+        {
+          "profile_id": "statistics-and-visualization",
+          "ranked_items": [
+            "data_analysis"
+          ],
+          "relevant_items": [
+            "data_analysis"
+          ],
+          "metrics": {
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "ndcg_at_k": 1.0,
+            "catalog_coverage": 0.25,
+            "topic_diversity": 0.0
+          }
+        },
+        {
+          "profile_id": "learning-models",
+          "ranked_items": [
+            "neural_networks"
+          ],
+          "relevant_items": [
+            "neural_networks"
+          ],
+          "metrics": {
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "ndcg_at_k": 1.0,
+            "catalog_coverage": 0.25,
+            "topic_diversity": 0.0
+          }
+        }
+      ],
+      "latency_ms": {
+        "mean": 12.13,
+        "median": 10.87
+      }
+    },
+    "bm25": {
+      "mean_metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "ndcg_at_k": 1.0,
+        "catalog_coverage": 0.375,
+        "topic_diversity": 0.5
+      },
+      "per_profile": [
+        {
+          "profile_id": "semantic-and-keyword-retrieval",
+          "ranked_items": [
+            "hybrid_retrieval",
+            "neural_networks"
+          ],
+          "relevant_items": [
+            "hybrid_retrieval",
+            "neural_networks"
+          ],
+          "metrics": {
+            "precision_at_k": 0.6667,
+            "recall_at_k": 1.0,
+            "ndcg_at_k": 1.0,
+            "catalog_coverage": 0.5,
+            "topic_diversity": 1.0
+          }
+        },
+        {
+          "profile_id": "recommendation-and-ranking",
+          "ranked_items": [
+            "recommendation_metrics",
+            "hybrid_retrieval"
+          ],
+          "relevant_items": [
+            "hybrid_retrieval",
+            "recommendation_metrics"
+          ],
+          "metrics": {
+            "precision_at_k": 0.6667,
+            "recall_at_k": 1.0,
+            "ndcg_at_k": 1.0,
+            "catalog_coverage": 0.5,
+            "topic_diversity": 1.0
+          }
+        },
+        {
+          "profile_id": "statistics-and-visualization",
+          "ranked_items": [
+            "data_analysis"
+          ],
+          "relevant_items": [
+            "data_analysis"
+          ],
+          "metrics": {
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "ndcg_at_k": 1.0,
+            "catalog_coverage": 0.25,
+            "topic_diversity": 0.0
+          }
+        },
+        {
+          "profile_id": "learning-models",
+          "ranked_items": [
+            "neural_networks"
+          ],
+          "relevant_items": [
+            "neural_networks"
+          ],
+          "metrics": {
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "ndcg_at_k": 1.0,
+            "catalog_coverage": 0.25,
+            "topic_diversity": 0.0
+          }
+        }
+      ],
+      "latency_ms": {
+        "mean": 9.51,
+        "median": 9.56
+      }
+    },
+    "hybrid": {
+      "mean_metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "ndcg_at_k": 1.0,
+        "catalog_coverage": 0.4375,
+        "topic_diversity": 0.4167
+      },
+      "per_profile": [
+        {
+          "profile_id": "semantic-and-keyword-retrieval",
+          "ranked_items": [
+            "hybrid_retrieval",
+            "neural_networks"
+          ],
+          "relevant_items": [
+            "hybrid_retrieval",
+            "neural_networks"
+          ],
+          "metrics": {
+            "precision_at_k": 0.6667,
+            "recall_at_k": 1.0,
+            "ndcg_at_k": 1.0,
+            "catalog_coverage": 0.5,
+            "topic_diversity": 1.0
+          }
+        },
+        {
+          "profile_id": "recommendation-and-ranking",
+          "ranked_items": [
+            "recommendation_metrics",
+            "hybrid_retrieval",
+            "neural_networks"
+          ],
+          "relevant_items": [
+            "hybrid_retrieval",
+            "recommendation_metrics"
+          ],
+          "metrics": {
+            "precision_at_k": 0.6667,
+            "recall_at_k": 1.0,
+            "ndcg_at_k": 1.0,
+            "catalog_coverage": 0.75,
+            "topic_diversity": 0.6667
+          }
+        },
+        {
+          "profile_id": "statistics-and-visualization",
+          "ranked_items": [
+            "data_analysis"
+          ],
+          "relevant_items": [
+            "data_analysis"
+          ],
+          "metrics": {
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "ndcg_at_k": 1.0,
+            "catalog_coverage": 0.25,
+            "topic_diversity": 0.0
+          }
+        },
+        {
+          "profile_id": "learning-models",
+          "ranked_items": [
+            "neural_networks"
+          ],
+          "relevant_items": [
+            "neural_networks"
+          ],
+          "metrics": {
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "ndcg_at_k": 1.0,
+            "catalog_coverage": 0.25,
+            "topic_diversity": 0.0
+          }
+        }
+      ],
+      "latency_ms": {
+        "mean": 13.64,
+        "median": 13.63
+      }
+    }
+  },
+  "limitations": [
+    "This synthetic smoke fixture validates ranking and metric code; it is not a representative quality benchmark.",
+    "The profiles and relevance labels are hand-authored evaluation cases, not observed users or behavior.",
+    "The default hashing embedder is lexical and is not a semantic embedding model.",
+    "Collaborative filtering, user-to-user similarity, and online personalization are not evaluated."
+  ]
+}

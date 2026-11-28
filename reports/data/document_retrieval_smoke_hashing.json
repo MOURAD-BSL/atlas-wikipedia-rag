@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "dataset_id": "atlas-document-retrieval-smoke-v1",
+  "dataset_sha256": "883d4d9cd1f0e5d0a87230e5f329600a8fb5343fbe3a57425fd4092ba862729d",
+  "dataset_description": "Small synthetic, hand-labeled fixture for exercising collection ingestion and document-level retrieval metrics. It is not a representative quality benchmark.",
+  "document_count": 4,
+  "query_count": 4,
+  "embedding_key": "hashing",
+  "embedding_model": "offline/hashing-bow",
+  "embedding_note": "NOT a semantic model. Stateless hashed bag-of-words used for offline tests and as a lexical baseline.",
+  "retrieval_k": 3,
+  "repeats_per_query": 3,
+  "retrieval_only": true,
+  "ingestion_seconds": 1.616,
+  "measured_at": "2026-11-27T22:43:47+00:00",
+  "results_by_mode": {
+    "dense": {
+      "metrics": {
+        "recall@3": 1.0,
+        "precision@3": 0.3333,
+        "ndcg@3": 1.0,
+        "mrr": 1.0
+      },
+      "latency": {
+        "n": 12,
+        "mean_ms": 1.11,
+        "median_ms": 1.09,
+        "p95_ms": 1.38
+      },
+      "per_query": [
+        {
+          "query_id": "neural_layers",
+          "ranked_sources": [
+            "neural_networks",
+            "hybrid_retrieval",
+            "recommendation_metrics"
+          ],
+          "relevant_sources": [
+            "neural_networks"
+          ],
+          "recall@3": 1.0,
+          "precision@3": 0.3333333333333333,
+          "ndcg@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query_id": "fusion",
+          "ranked_sources": [
+            "hybrid_retrieval",
+            "neural_networks",
+            "recommendation_metrics"
+          ],
+          "relevant_sources": [
+            "hybrid_retrieval"
+          ],
+          "recall@3": 1.0,
+          "precision@3": 0.3333333333333333,
+          "ndcg@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query_id": "ranked_recommendations",
+          "ranked_sources": [
+            "recommendation_metrics",
+            "hybrid_retrieval",
+            "neural_networks"
+          ],
+          "relevant_sources": [
+            "recommendation_metrics"
+          ],
+          "recall@3": 1.0,
+          "precision@3": 0.3333333333333333,
+          "ndcg@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query_id": "missing_and_correlated",
+          "ranked_sources": [
+            "data_analysis",
+            "recommendation_metrics",
+            "neural_networks"
+          ],
+          "relevant_sources": [
+            "data_analysis"
+          ],
+          "recall@3": 1.0,
+          "precision@3": 0.3333333333333333,
+          "ndcg@3": 1.0,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "bm25": {
+      "metrics": {
+        "recall@3": 1.0,
+        "precision@3": 0.3333,
+        "ndcg@3": 1.0,
+        "mrr": 1.0
+      },
+      "latency": {
+        "n": 12,
+        "mean_ms": 0.25,
+        "median_ms": 0.25,
+        "p95_ms": 0.36
+      },
+      "per_query": [
+        {
+          "query_id": "neural_layers",
+          "ranked_sources": [
+            "neural_networks"
+          ],
+          "relevant_sources": [
+            "neural_networks"
+          ],
+          "recall@3": 1.0,
+          "precision@3": 0.3333333333333333,
+          "ndcg@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query_id": "fusion",
+          "ranked_sources": [
+            "hybrid_retrieval"
+          ],
+          "relevant_sources": [
+            "hybrid_retrieval"
+          ],
+          "recall@3": 1.0,
+          "precision@3": 0.3333333333333333,
+          "ndcg@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query_id": "ranked_recommendations",
+          "ranked_sources": [
+            "recommendation_metrics"
+          ],
+          "relevant_sources": [
+            "recommendation_metrics"
+          ],
+          "recall@3": 1.0,
+          "precision@3": 0.3333333333333333,
+          "ndcg@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query_id": "missing_and_correlated",
+          "ranked_sources": [
+            "data_analysis"
+          ],
+          "relevant_sources": [
+            "data_analysis"
+          ],
+          "recall@3": 1.0,
+          "precision@3": 0.3333333333333333,
+          "ndcg@3": 1.0,
+          "mrr": 1.0
+        }
+      ]
+    },
+    "hybrid": {
+      "metrics": {
+        "recall@3": 1.0,
+        "precision@3": 0.3333,
+        "ndcg@3": 1.0,
+        "mrr": 1.0
+      },
+      "latency": {
+        "n": 12,
+        "mean_ms": 1.18,
+        "median_ms": 1.13,
+        "p95_ms": 1.45
+      },
+      "per_query": [
+        {
+          "query_id": "neural_layers",
+          "ranked_sources": [
+            "neural_networks",
+            "hybrid_retrieval",
+            "recommendation_metrics"
+          ],
+          "relevant_sources": [
+            "neural_networks"
+          ],
+          "recall@3": 1.0,
+          "precision@3": 0.3333333333333333,
+          "ndcg@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query_id": "fusion",
+          "ranked_sources": [
+            "hybrid_retrieval",
+            "neural_networks",
+            "recommendation_metrics"
+          ],
+          "relevant_sources": [
+            "hybrid_retrieval"
+          ],
+          "recall@3": 1.0,
+          "precision@3": 0.3333333333333333,
+          "ndcg@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query_id": "ranked_recommendations",
+          "ranked_sources": [
+            "recommendation_metrics",
+            "hybrid_retrieval",
+            "neural_networks"
+          ],
+          "relevant_sources": [
+            "recommendation_metrics"
+          ],
+          "recall@3": 1.0,
+          "precision@3": 0.3333333333333333,
+          "ndcg@3": 1.0,
+          "mrr": 1.0
+        },
+        {
+          "query_id": "missing_and_correlated",
+          "ranked_sources": [
+            "data_analysis",
+            "recommendation_metrics",
+            "neural_networks"
+          ],
+          "relevant_sources": [
+            "data_analysis"
+          ],
+          "recall@3": 1.0,
+          "precision@3": 0.3333333333333333,
+          "ndcg@3": 1.0,
+          "mrr": 1.0
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "This synthetic smoke fixture validates the metric pipeline; it is not a representative corpus benchmark.",
+    "The default hashing embedder is lexical and is not a semantic model.",
+    "No generation, citation faithfulness, OCR quality, or extraction precision/recall is measured."
+  ]
+}

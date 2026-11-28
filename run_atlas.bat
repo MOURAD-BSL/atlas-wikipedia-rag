@@ -1,5 +1,5 @@
 @echo off
-REM Atlas launcher. Safe to double-click or run from a terminal.
+REM ATLAS launcher. Safe to double-click or run from a terminal.
 setlocal
 cd /d "%~dp0"
 
@@ -33,8 +33,8 @@ if not exist ".venv\Scripts\python.exe" (
 
 set "PYTHON_EXE=%~dp0.venv\Scripts\python.exe"
 
-REM Install requirements when a core application package is missing.
-"%PYTHON_EXE%" -c "import streamlit, chromadb, sentence_transformers, google.genai, dotenv, plotly, pandas, numpy, matplotlib, requests, bs4" 2>nul
+REM Install requirements when a core package is missing, Gemini is too old, or the local video decoder is absent.
+"%PYTHON_EXE%" -c "import streamlit, chromadb, sentence_transformers, google.genai, dotenv, plotly, pandas, numpy, matplotlib, requests, bs4, pypdf, docx, openpyxl, PIL, pytesseract, pypdfium2, cv2; from importlib.metadata import version; from packaging.version import Version; raise SystemExit(0 if Version(version('google-genai')) >= Version('1.55.0') else 1)" 2>nul
 if errorlevel 1 (
     echo [Atlas] Installing requirements. The first run can take a few minutes ...
     "%PYTHON_EXE%" -m pip install --upgrade pip

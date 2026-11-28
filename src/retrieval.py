@@ -19,16 +19,30 @@ import time
 import unicodedata
 from collections import OrderedDict
 from dataclasses import dataclass, field
-from typing import Any, Iterable, Sequence
+from typing import Any, Iterable, Protocol, Sequence
 
 import numpy as np
 
-from .embeddings import Embedder
+from .embeddings import EmbeddingProvider
 
 RRF_K = 60
 # Questions about figures should also see the table row of every country they name (see Retriever.search).
 _TABLE_INTENT = re.compile(r"\b(popul\w*|people|inhabitants?|residents?|citizens|census|estimates?|figures?|how many)\b", re.I)
 MODES = ("legacy", "dense", "bm25", "hybrid", "hybrid+loc")
+
+
+class VectorCollection(Protocol):
+    """Small Chroma-compatible boundary needed by the read-only retriever."""
+
+    def get(
+        self,
+        *,
+        ids: Sequence[str] | None = None,
+        include: Sequence[str] | None = None,
+        where: dict[str, Any] | None = None,
+    ) -> dict[str, Any]: ...
+
+    def query(self, **kwargs: Any) -> dict[str, Any]: ...
 
 
 # ------------------------------------------------------------------------------------ text helpers
@@ -177,10 +191,20 @@ def doc_id_from_chunk_id(chunk_id: str) -> str:
 class Retriever:
     """Reads a persisted Chroma collection (never writes to it)."""
 
-    def __init__(self, collection: Any, embedder: Embedder, cache_size: int = 32) -> None:
+    def __init__(
+        self,
+        collection: VectorCollection,
+        embedder: EmbeddingProvider,
+        cache_size: int = 32,
+        where: dict[str, Any] | None = None,
+    ) -> None:
         self.collection = collection
         self.embedder = embedder
-        data = collection.get(include=["documents", "metadatas"])
+        self.where = dict(where) if where else None
+        get_options: dict[str, Any] = {"include": ["documents", "metadatas"]}
+        if self.where:
+            get_options["where"] = self.where
+        data = collection.get(**get_options)
         self.ids: list[str] = list(data["ids"])
         self.texts: list[str] = list(data["documents"])
         self.metas: list[dict[str, Any]] = [dict(m or {}) for m in data["metadatas"]]
@@ -197,7 +221,11 @@ class Retriever:
     # -- dense helpers --------------------------------------------------------------------------
     def _dense_query(self, vector: np.ndarray, n: int, where: dict | None = None) -> list[tuple[str, float]]:
         kwargs: dict[str, Any] = {"query_embeddings": [vector.tolist()], "n_results": max(1, min(n, self.count)), "include": ["distances"]}
-        if where:
+        if self.where and where:
+            kwargs["where"] = {"$and": [self.where, where]}
+        elif self.where:
+            kwargs["where"] = self.where
+        elif where:
             kwargs["where"] = where
         result = self.collection.query(**kwargs)
         ids = (result.get("ids") or [[]])[0]

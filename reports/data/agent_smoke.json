@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "dataset_id": "atlas-data-analysis-agent-smoke-v1",
+  "dataset_sha256": "0fc5899d5e93fb620ba57b727b0e391e78f6e0ce0111bd94dcaa850f6b43e0e4",
+  "dataset_description": "Synthetic hand-authored tasks and rows for checking Data Analysis Agent intent/tool routing. Contains no real user data.",
+  "case_count": 5,
+  "measured_at": "2026-11-28T00:34:50+00:00",
+  "metrics": {
+    "task_completion_rate": 1.0,
+    "tool_selection_accuracy": 1.0,
+    "execution_success_rate": 1.0,
+    "mean_step_count": 2.0,
+    "model_call_count": 0,
+    "latency_ms": {
+      "mean": 0.07,
+      "median": 0.06,
+      "p95": 0.12
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "missing-values",
+      "expected_intent": "missing_values",
+      "actual_intent": "missing_values",
+      "expected_action": "missing_value_summary",
+      "actual_action": "missing_value_summary",
+      "status": "completed",
+      "task_completed": true,
+      "tool_selected": true,
+      "execution_success": true,
+      "step_count": 2,
+      "model_calls": 0,
+      "latency_ms": 0.07
+    },
+    {
+      "case_id": "correlation",
+      "expected_intent": "correlation",
+      "actual_intent": "correlation",
+      "expected_action": "correlation_analysis",
+      "actual_action": "correlation_analysis",
+      "status": "completed",
+      "task_completed": true,
+      "tool_selected": true,
+      "execution_success": true,
+      "step_count": 2,
+      "model_calls": 0,
+      "latency_ms": 0.06
+    },
+    {
+      "case_id": "outlier-scan",
+      "expected_intent": "outliers",
+      "actual_intent": "outliers",
+      "expected_action": "iqr_outlier_scan",
+      "actual_action": "iqr_outlier_scan",
+      "status": "completed",
+      "task_completed": true,
+      "tool_selected": true,
+      "execution_success": true,
+      "step_count": 2,
+      "model_calls": 0,
+      "latency_ms": 0.06
+    },
+    {
+      "case_id": "numeric-summary",
+      "expected_intent": "numeric_summary",
+      "actual_intent": "numeric_summary",
+      "expected_action": "numeric_column_summary",
+      "actual_action": "numeric_column_summary",
+      "status": "completed",
+      "task_completed": true,
+      "tool_selected": true,
+      "execution_success": true,
+      "step_count": 2,
+      "model_calls": 0,
+      "latency_ms": 0.12
+    },
+    {
+      "case_id": "unsupported-forecast",
+      "expected_intent": "unsupported",
+      "actual_intent": "unsupported",
+      "expected_action": "unsupported_request",
+      "actual_action": "unsupported_request",
+      "status": "unsupported",
+      "task_completed": true,
+      "tool_selected": true,
+      "execution_success": true,
+      "step_count": 2,
+      "model_calls": 0,
+      "latency_ms": 0.04
+    }
+  ],
+  "limitations": [
+    "This hand-authored synthetic suite validates deterministic routing and trace metrics only; it is not a broad agent quality benchmark.",
+    "The Data Analysis Agent uses local Pandas operations and makes zero model calls; external API cost is therefore zero for this suite, while local compute cost is not estimated.",
+    "The suite does not evaluate research synthesis, multimodal tasks, user data, predictive models, or human-rated analytical correctness."
+  ]
+}

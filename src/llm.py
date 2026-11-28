@@ -5,7 +5,7 @@ from __future__ import annotations
 import random
 import time
 from dataclasses import dataclass
-from typing import Any, Callable, Sequence
+from typing import Any, Callable, Protocol, Sequence
 
 from .config import (
     GEMINI_FALLBACK_MODEL, GEMINI_MAX_RETRIES, GEMINI_MODEL, GEMINI_TIMEOUT_SECONDS,
@@ -30,7 +30,12 @@ Rules:
 TYPE_LABELS = {"population_table": "population table", "country_article": "country article", "page_overview": "page overview"}
 
 
-def make_prompt(question: str, hits: Sequence[Any], history: Sequence[dict[str, str]] | None = None) -> str:
+def make_prompt(
+    question: str,
+    hits: Sequence[Any],
+    history: Sequence[dict[str, str]] | None = None,
+    refusal: str = REFUSAL,
+) -> str:
     """Build the user prompt: numbered sources, a little history (for follow-ups), then the question."""
     blocks = []
     for index, hit in enumerate(hits, start=1):
@@ -50,7 +55,7 @@ def make_prompt(question: str, hits: Sequence[Any], history: Sequence[dict[str, 
         )
     return (
         "Use only the source excerpts below. Cite factual claims with [1], [2], etc. "
-        "If there is not enough evidence, use the exact refusal sentence.\n\n"
+        f"If there is not enough evidence, use this exact refusal sentence: {refusal}\n\n"
         + "\n\n".join(blocks) + history_text + f"\n\nCURRENT QUESTION:\n{question}\n\nANSWER:"
     )
 
@@ -71,6 +76,12 @@ class Generation:
     attempts: int
     fallback_used: bool = False
     truncated: bool = False
+
+
+class TextGenerationProvider(Protocol):
+    """Provider boundary used by the RAG service for grounded text generation."""
+
+    def generate(self, prompt: str) -> Generation: ...
 
 
 def _status(error: Exception) -> int | None:
@@ -101,6 +112,7 @@ class GeminiGenerator:
         max_retries: int = GEMINI_MAX_RETRIES,
         client: Any | None = None,
         sleep: Callable[[float], None] = time.sleep,
+        system_instruction: str = SYSTEM_INSTRUCTION,
     ) -> None:
         self.model = model
         self.fallback_model = fallback_model if fallback_model and fallback_model != model else ""
@@ -113,13 +125,17 @@ class GeminiGenerator:
             client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=int(timeout_seconds * 1000)))
         self.client = client
         self._active_model = model
+        self.system_instruction = system_instruction
 
     def _call(self, model: str, prompt: str) -> tuple[str, bool]:
         from google.genai import types
 
         response = self.client.models.generate_content(
             model=model, contents=prompt,
-            config=types.GenerateContentConfig(temperature=0.1, max_output_tokens=MAX_OUTPUT_TOKENS, system_instruction=SYSTEM_INSTRUCTION),
+            config=types.GenerateContentConfig(
+                temperature=0.1, max_output_tokens=MAX_OUTPUT_TOKENS,
+                system_instruction=self.system_instruction,
+            ),
         )
         truncated = False
         try:

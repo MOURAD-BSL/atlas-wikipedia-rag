@@ -1,0 +1,54 @@
+{
+  "dataset_id": "atlas-audio-transcript-retrieval-smoke-v1",
+  "description": "Synthetic transcript passages with hand-labeled relevant excerpts for checking BM25 metrics. This is not a representative audio corpus or recognition benchmark.",
+  "queries": [
+    {
+      "query_id": "bm25-term-weighting",
+      "question": "How does BM25 weight repeated query terms and document rarity?",
+      "passages": [
+        {"passage_id": "bm25", "text": "The speaker explains BM25 Okapi keyword retrieval. It weights query term frequency and inverse document frequency, normalized by passage length."},
+        {"passage_id": "dense", "text": "Dense semantic search embeds each text into vectors and ranks passages by similarity to the query vector."},
+        {"passage_id": "chunking", "text": "ATLAS's recursive chunker keeps paragraphs intact when possible and repeats a bounded word overlap between adjacent transcript chunks."},
+        {"passage_id": "transcription", "text": "The speaker explains PCM audio frames, sample rates, and how the Gemini Interactions API returns the transcript and summary."},
+        {"passage_id": "sales", "text": "The sales report shows rising revenue over time and a seasonal variation in monthly demand."}
+      ],
+      "relevant_passage_ids": ["bm25"]
+    },
+    {
+      "query_id": "dense-semantic-search",
+      "question": "What does dense search compare to rank semantically similar passages?",
+      "passages": [
+        {"passage_id": "bm25", "text": "The speaker explains BM25 Okapi keyword retrieval. It weights query term frequency and inverse document frequency, normalized by passage length."},
+        {"passage_id": "dense", "text": "Dense semantic search embeds each text into vectors and ranks passages by similarity to the query vector."},
+        {"passage_id": "chunking", "text": "ATLAS's recursive chunker keeps paragraphs intact when possible and repeats a bounded word overlap between adjacent transcript chunks."},
+        {"passage_id": "transcription", "text": "The speaker explains PCM audio frames, sample rates, and how the Gemini Interactions API returns the transcript and summary."},
+        {"passage_id": "sales", "text": "The sales report shows rising revenue over time and a seasonal variation in monthly demand."}
+      ],
+      "relevant_passage_ids": ["dense"]
+    },
+    {
+      "query_id": "recursive-transcript-chunking",
+      "question": "Which chunking strategy preserves paragraphs and uses word overlap?",
+      "passages": [
+        {"passage_id": "bm25", "text": "The speaker explains BM25 Okapi keyword retrieval. It weights query term frequency and inverse document frequency, normalized by passage length."},
+        {"passage_id": "dense", "text": "Dense semantic search embeds each text into vectors and ranks passages by similarity to the query vector."},
+        {"passage_id": "chunking", "text": "ATLAS's recursive chunker keeps paragraphs intact when possible and repeats a bounded word overlap between adjacent transcript chunks."},
+        {"passage_id": "transcription", "text": "The speaker explains PCM audio frames, sample rates, and how the Gemini Interactions API returns the transcript and summary."},
+        {"passage_id": "sales", "text": "The sales report shows rising revenue over time and a seasonal variation in monthly demand."}
+      ],
+      "relevant_passage_ids": ["chunking"]
+    },
+    {
+      "query_id": "audio-format-and-api",
+      "question": "Which recording format and Gemini API does Audio Studio use?",
+      "passages": [
+        {"passage_id": "bm25", "text": "The speaker explains BM25 Okapi keyword retrieval. It weights query term frequency and inverse document frequency, normalized by passage length."},
+        {"passage_id": "dense", "text": "Dense semantic search embeds each text into vectors and ranks passages by similarity to the query vector."},
+        {"passage_id": "chunking", "text": "ATLAS's recursive chunker keeps paragraphs intact when possible and repeats a bounded word overlap between adjacent transcript chunks."},
+        {"passage_id": "transcription", "text": "The speaker explains PCM audio frames, sample rates, and how the Gemini Interactions API returns the transcript and summary."},
+        {"passage_id": "sales", "text": "The sales report shows rising revenue over time and a seasonal variation in monthly demand."}
+      ],
+      "relevant_passage_ids": ["transcription"]
+    }
+  ]
+}

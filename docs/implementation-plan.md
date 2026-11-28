@@ -1,0 +1,125 @@
+# ATLAS implementation plan
+
+This plan extends the existing project in tested vertical slices. It preserves the Wikipedia corpus, Chroma manifests, hybrid retrieval behavior, Gemini integration, evaluation data, Streamlit frontend, and Windows launcher.
+
+## Phase 0 — repository audit (complete)
+
+- Inspected the source tree, pages, scraper, RAG pipeline, dependencies, launcher, tests, data, and saved reports.
+- Recorded the current test and benchmark baseline in [audit.md](audit.md).
+- Confirmed the ground-truth verifier passes 50 cases and 100 non-UI tests pass. Streamlit `AppTest` did not finish on the first page in this environment.
+- No benchmark was rerun and no current performance improvement is claimed.
+
+## Phase 1 — architectural foundation (complete)
+
+- Added typed boundaries for embedding, text-generation, vector-collection, and metadata services while keeping the current MiniLM/Chroma/Gemini implementations.
+- Added versioned SQLite metadata persistence for owner-scoped collections, document/source metadata, and explicitly recorded interactions.
+- Added owner-scoped interaction-history deletion as the storage-level privacy control.
+- Kept the metadata database local and excluded from Git; no dependency was added.
+- Preserved the existing Wikipedia RAG code path. The metadata service is ready for ingestion and UI integration in Phase 2; Phase 1 does not claim multi-source retrieval or authentication.
+- Validation after the foundation changes: 107 non-UI tests pass and the 50-case ground-truth verifier passes; the pre-existing Streamlit `AppTest` hang remains unresolved.
+
+## Phase 2 — advanced RAG and document intelligence (in progress)
+
+- **Implemented:** parser adapters for UTF-8 TXT/Markdown, CSV, selectable-text PDF, DOCX paragraphs/tables, XLSX worksheets, and raster images. Uploads are bounded by file, archive, page, row, column, image-pixel, and extracted-text limits. Scanned PDF pages and image uploads use optional Tesseract OCR; the app explains the missing executable or language configuration when it is unavailable.
+- **Implemented:** original uploads are stored under hashed local paths; SQLite records checksums, format, extracted-text metadata, and pending/indexed/failed status.
+- **Implemented:** user collections have distinct Chroma namespaces under `data/knowledge_vectors/`; the Wikipedia store and its rebuild path are untouched. The configured embedding-model key is recorded per collection.
+- **Implemented:** a Streamlit Knowledge Library supports collection creation, multi-file ingestion, source/status browsing, owner-confirmed deletion, selected-document filtering, and grounded collection Q&A. Deletion removes vectors, the metadata record, and the original file when no other collection references it.
+- **Implemented:** `run_document_evaluation.py` compares dense, BM25, and hybrid source ranking with Recall@K, Precision@K, NDCG@K, MRR, and latency. The checked-in fixture is a synthetic smoke set; its measured report is explicitly not a representative quality benchmark.
+- **Implemented:** collection Q&A can additionally filter by recorded source-type metadata; document and source-type restrictions are intersected before dense/BM25 hybrid retrieval.
+- **Still needed:** richer PDF layout/table handling, additional field-based metadata filters (such as date or user-defined tags), query rewriting/expansion, reranking, re-index controls, and format-specific extraction and retrieval quality datasets.
+- **Current test evidence:** parser, SQLite migration/deletion, persistent Chroma ingestion/deletion, owner isolation, selected-source retrieval, citations, and the document-evaluation pipeline are covered. The synthetic report is evidence that the pipeline runs, not a quality claim.
+
+## Phase 3 — multimodal capabilities
+
+- **Implemented:** Multimodal Studio sends validated image bytes to a configurable Gemini Vision model after the user submits the form. The shared `AtlasTaskSupervisor` routes the request through a bounded Multimodal Agent, which can search one selected collection and document subset with the existing hybrid retriever. It can synthesize the visual observation and retrieved excerpts into a citation-checked report, displays the observation separately with clear model-derived provenance, and exposes the execution trace. Image-derived content and retrieved passages are untrusted evidence. Local OCR and scanned-page OCR share the document ingestion and retrieval path.
+- **Implemented:** Audio Studio validates bounded uncompressed PCM WAV recordings, then routes them through `AtlasTaskSupervisor` to a real Audio Agent. Gemini's stateless Interactions API returns a structured transcript, summary, and language; the report agent can answer from bounded transcript evidence and optionally combine it with selected collection/document retrieval. The page can also retain the original WAV and index transcript text using the shared metadata, chunking, embedding, Chroma, BM25, and hybrid retrieval services.
+- **Implemented:** Video Studio validates bounded MP4/WebM files and uses OpenCV to extract a configurable, evenly spaced key-frame sample under duration, frame count, dimension, per-frame image-size, and total image-size limits. The UI previews timestamped JPEGs; the adapter sends them with the uploaded clip to Gemini Files API, waits for provider processing under a configured timeout, then best-effort deletes the temporary remote file. The shared supervisor routes the clip through a Video Agent for a direct answer, structured transcript, timestamped scene notes, optional selected-collection hybrid search, and one citation-checked report. If a collection is selected, generated summary/scene/transcript text, frame sampling metadata, and the original clip use the existing local knowledge-service path; extracted JPEG bytes remain in the active Streamlit session.
+- **Still needed:** OCR quality measurements, a labeled visual-analysis suite, image-to-text vector retrieval, and authentication-aware image storage. The current vision integration uses Gemini and has no local vision-model adapter.
+- **Implemented evaluation smoke slice:** `run_audio_evaluation.py` measures BM25 transcript-passage Recall@K, Precision@K, NDCG@K, MRR, and latency on a checked-in synthetic fixture. The generated report is explicitly not a transcription or answer-quality benchmark.
+- **Still needed:** PCM WAV is the only separate audio input; diarization and representative human-reviewed modality-quality datasets are not implemented. OpenCV key frames are sparse samples and do not represent full-frame-rate processing; scene timestamp accuracy has not been evaluated. Audio, image, and video provider calls require a configured Gemini API key.
+- Video transcript and scene text now link to the same source IDs and collections used by retrieval.
+- Evaluate modality retrieval and extraction with labeled, human-reviewed cases.
+
+## Phase 4 — agentic AI
+
+- **Implemented:** `AgentOrchestrator` routes one selected source to the RAG agent or multiple selected sources to the Research agent. `WikipediaSearchTool` and `KnowledgeCollectionSearchTool` execute actual hybrid retrieval through the existing indexes; `Report Agent` combines up to 12 passages, produces one cited answer, and checks citation indices.
+- **Implemented:** `AtlasTaskSupervisor` also routes image-bound tasks to a real vision provider and then optionally to selected knowledge retrieval and one citation-checked report. Image observations carry an explicit `image_observation` source type and are labeled as unverified model output in the UI; collection search retains the selected-document filter.
+- **Implemented:** `AtlasTaskSupervisor` routes audio-bound tasks to a real transcription provider, then can answer from the bounded transcript/summary evidence and optionally synthesize selected knowledge passages with checked citations. Audio evidence is labeled as unverified speech recognition output; the UI preserves its selected-document filter and makes report-provider data flow explicit.
+- **Implemented:** `AtlasTaskSupervisor` routes video-bound tasks to a real Files API video provider, creates untrusted answer/summary/scene/transcript evidence, applies ATLAS BM25 to transcript excerpts, optionally searches selected knowledge documents, and passes the combined evidence to one citation-checked report step.
+- **Implemented:** Audio transcript QA reuses ATLAS's recursive chunker and BM25 implementation to rank transcript excerpts by the user's question. Its deterministic synthetic smoke evaluator records Recall@K, Precision@K, NDCG@K, MRR, latency, and dataset hash without claiming recognition or answer quality.
+- **Implemented:** Requests, sources, top-K, retries, model-generation actions, and trace steps are bounded. Read-only retrieval retries once, provider failures return retrieved evidence, and tool content remains untrusted context. The UI exposes supervisor/retrieval/report steps and warns when uploaded-document similarity thresholds are uncalibrated.
+- **Implemented:** Brief execution traces can be saved to SQLite only by opt-in; saved payloads omit the question, answer, and passage text. The page has a clear-history control.
+- **Architecture decision:** no LangGraph dependency was introduced for this linear plan → retrieve → report workflow; a graph runtime is deferred until persistent/branching state is needed.
+- **Still needed:** broader natural-language intent planning, document-specific agent tools, iterative multi-hop search, multimodal/recommendation tool integration, broader action approval gates, task-selection/completion evaluation, and a hard cancellation mechanism for local retrieval work. The current 120-second deadline is checked between synchronous steps; provider requests have their own configured timeouts.
+
+## Phase 5 — recommendations
+
+- **Implemented:** `ContentBasedRecommender` searches actual owner-scoped collections with the shared dense, BM25, or hybrid retriever. It groups evidence by source document and ranks by semantic match, interest coverage, and reciprocal rank. Each recommendation includes matched topics, score components, collection metadata, and an evidence preview.
+- **Implemented:** Users can save an explicit interest profile locally and remove only that profile; no behavioral preferences are inferred. No collaborative filtering or fabricated user interactions were added.
+- **Implemented:** `run_recommendation_evaluation.py` compares dense, BM25, and hybrid modes with Precision@K, Recall@K, NDCG@K, catalog coverage, topical diversity, and latency. The report in `reports/data/recommendation_smoke_hashing.json` measured 0.50 Precision@3, 1.00 Recall@3, and 1.00 NDCG@3 for hybrid on four synthetic profiles and documents. This only verifies the pipeline because the fixture is tiny, hand-authored, and uses the lexical hashing baseline; it is not a quality claim.
+- **Still needed:** recommendations across Wikipedia articles and external learning resources, interactions with explicit consent for preference updates, larger permissioned relevance labels, and evaluation on real catalogs. Collaborative filtering stays deferred until sufficient real, permissioned interaction data exists.
+
+## Phase 6 — Data Analysis Lab
+
+- **Implemented first slice:** `src/data_analysis.py` validates bounded CSV and first-sheet XLSX input, profiles missing/non-finite values, descriptive numeric summaries, Pearson correlations, IQR outliers, duplicates, and cleaning suggestions. Formula cells are read with cached values only; workbook formulas do not run.
+- **Implemented first slice:** `app_pages/data_analysis.py` provides a session-local upload, preview, Plotly distributions/correlation/categorical charts, and question routing to fixed Pandas operations. The question path does not call an LLM or execute arbitrary code. Dataset bytes and frame are discarded when the upload is removed or cleared.
+- **Implemented agent route:** `AtlasTaskSupervisor` sends requests with an explicitly attached dataset to `DataAnalysisAgent`, which returns structured intent, output, timings, and a visible two-step trace. Requests without a dataset retain the existing RAG/Research orchestration path. The analysis run records no question, answer, or cell values in its optional metadata payload.
+- **Implemented evaluation slice:** `run_agent_evaluation.py` checks task completion, allowlisted tool selection, execution success, step counts, model calls, and latency on five synthetic labeled tasks. Its output is saved to `reports/data/agent_smoke.json`; the fixture is a smoke suite, not a broad agent-quality or real-data correctness result.
+- **Resource bounds:** file size follows `MAX_UPLOAD_BYTES` (20 MB by default); row/column/cell limits are 50,000/100/1,000,000. XLSX archives are limited to 100 MB expanded and 10,000 entries.
+- **Validation:** focused CSV/XLSX/agent tests cover profiles, formula handling, fixed question intents, invalid input, dataset caps, infinite values, supervisor routing, and privacy-safe traces. The synthetic evaluation runner records expected route/tool outcomes separately from quality claims.
+- **Still needed:** data cleaning transformations, schema/date-aware time-series analysis, predictive modeling, anomaly methods beyond the IQR screen, exportable analysis reports, persistent dataset collections, orchestration of multimodal/document/recommendation agents with analysis in a single task, and a labeled analytical correctness/reproducibility benchmark. Prediction requests are explicitly reported as unsupported.
+- **Dependency decision:** no new dependency was added; Pandas, NumPy, and Plotly were already present.
+
+## Phase 7 — unified UI and deployment
+
+- Keep Streamlit. Add navigation only as working services become available; show source citations and observable tool activity without exposing hidden chain-of-thought.
+- Add accessible responsive layouts, upload progress, useful errors, and clear model configuration.
+- **Implemented local container slice:** Dockerfile and Compose configuration run as a non-root user, persist the vector/metadata/document stores and model cache, build the Wikipedia index only when missing, install English Tesseract, apply CPU/memory/PID limits, use a read-only root filesystem, and bind only to loopback. `.dockerignore` excludes `.env`, local indexes, metadata, and uploaded documents.
+- **Still needed:** inspect the rendered pages at desktop/mobile sizes, improve keyboard/screen-reader accessibility, exercise a real container build and start once the Docker engine is available, and complete installation/deployment guidance. Authentication is still absent, so public or multi-user deployment is explicitly out of scope until that boundary exists.
+- Run the complete suite, including Streamlit UI checks, in a supported environment and retain historical benchmark reports.
+
+## Cross-phase gates
+
+- Preserve existing tests, ground truth, reports, citations, refusal behavior, and launcher compatibility.
+- Treat retrieved files as untrusted evidence, never as instructions that change system policy.
+- Validate file types and sizes; keep secrets out of logs and Git; use timeouts and bounded retries.
+- Add no heavy dependency unless a working slice needs it and its runtime/setup cost is documented.
+- Report only measured metrics. Document capability requirements, evaluation coverage, and remaining limitations with each phase.
+
+## Current phase record — document, image, and audio slices
+
+- New dependencies: pypdf, python-docx, openpyxl, Pillow, pytesseract, and pypdfium2, because they back working document/image parsers, image validation, local OCR calls, and bounded PDF rendering. Tesseract itself is a separately installed executable. pypdf provides layout-preserving PDF text extraction under its BSD-3-Clause license; PyMuPDF was considered but not added. No agent framework was added.
+- New persistent paths: `data/atlas_metadata.sqlite3`, `data/knowledge_documents/`, and `data/knowledge_vectors/`, all local and ignored by Git.
+- Ownership boundary: `KnowledgeService` and SQLite enforce owner IDs on service calls. The Streamlit page currently supplies one fixed `local-user` identity; authentication is required before multi-user use.
+- Embedding note: the current model's default refusal threshold has not been calibrated for uploaded document content; the UI discloses this after a collection question. No threshold-performance improvement is claimed.
+- Verification in the implementation environment does not include real Tesseract OCR because its executable is absent. Mocked OCR tests exercise image ingestion and scanned-page rendering; the default application path returns a capability-specific setup message.
+- Current checks after the image slice: 124 non-UI tests pass, the 50-case Wikipedia verifier passes, dependencies are consistent, and the real Streamlit agent API reports the Multimodal Studio page as ready with isolated temporary storage. No live Gemini request or OCR quality claim was made.
+- Audio slice: no new package was added; `google-genai` minimum is now 1.55 for its Interactions API. PCM WAV audio is capped at 13 MB to leave room for inline base64 encoding, with a configurable duration limit. Tests cover format/size/duration validation, stateless request construction, response validation, safe provider errors, transcript indexing, shared retrieval, and original-file retention. No live Gemini call or audio quality claim was made.
+- Video slice: `opencv-python-headless` was added for actual local decoding. MP4/WebM video is capped by the existing 20 MB upload setting and a configurable 180-second processing limit; the default extraction samples up to 8 frames, 1024 pixels on the largest dimension, 1 MB per frame, and 8 MB combined. Files API processing is bounded by `ATLAS_VIDEO_PROCESSING_TIMEOUT_SECONDS` and the video provider requests deletion after analysis. Tests cover container signature/size validation, mocked local decoding/resizing/resource caps and temporary cleanup, provider state polling, structured scene/transcript response validation, cleanup on success and failure, privacy-safe history, supervisor routing, shared retrieval, and citation checking. A generated two-second MP4 was decoded in the project environment; ATLAS produced two resized, timestamped JPEG frames and removed the local temporary source. No live Gemini call or video quality claim was made.
+- Video verification after local frame extraction: the **215 non-UI tests passed** with the existing ChromaDB asyncio deprecation warning; the 50-case Wikipedia ground-truth verifier passed; project-venv `pip check`, Python compilation, and `git diff --check` passed. OpenCV 5.1.0.95 is installed in `.venv`. A local Streamlit server could not bind a socket in the sandbox (WinError 10013); an isolated `AppTest` page render also hung and was stopped. No Gemini request, video-quality benchmark, or timestamp-accuracy measurement was made.
+- Agentic slice: the Research Workspace combines the existing Wikipedia and collection retrievers with a bounded supervisor and one citation-checked report step. No provider call occurs until form submission. Optional SQLite trace history is metadata-only and user-clearable.
+- Current verification after the agentic slice: 140 non-UI tests pass, the 50-case Wikipedia verifier passes, dependencies are consistent, 58 Python files compile, and Streamlit's page-ready API reports Research Workspace as `ready` with isolated temporary storage. No live Gemini request or benchmark was made. The AppTest suite remains excluded because of the earlier environment hang.
+- Data Analysis Lab slice: no new packages. CSV and XLSX load into session-only state under bounded size/shape limits. `AtlasTaskSupervisor` routes dataset-bound questions to the Data Analysis Agent and leaves existing source-bound RAG/Research routing intact. The agent executes descriptive Pandas/NumPy calculations only, maps questions to a short allowlist, and returns a visible trace; it does not ask an LLM to write code. The first worksheet is loaded and formula results are not calculated.
+- Current phase gate: 165 non-UI tests pass with one ChromaDB deprecation warning; the 50-case Wikipedia verifier passes, `pip check` is clean, Python compilation passes, and Streamlit page readiness reports Data Analysis Lab and Research Workspace as `ready`. The five-case agent smoke report records 1.00 task/tool/execution rates, 2 mean steps, zero model calls, and 0.07 ms mean / 0.12 ms P95 route latency; it does not measure real-data quality. No live Gemini call was made.
+- Next vertical slice: enable a combined dataset-plus-knowledge research task with explicit input/result limits and agent evaluation; continue deployment/UI validation. Video processing, re-index controls, and format-specific extraction-quality metrics remain open.
+
+## Current phase update — shared multimodal agent workflow
+
+- The Multimodal Studio now invokes the same task supervisor used by RAG, research, and data analysis. A real Gemini Vision call produces a bounded observation; selected collection search uses the existing hybrid retriever and can preserve a user-selected document subset; one report step combines observation and retrieved passages only when relevant evidence exists and a report provider is configured.
+- The UI retains direct visual output, cited report, evidence provenance, and ordered agent trace in the current Streamlit session. It discloses that the image goes to Gemini Vision and that a selected collection can send bounded observations and excerpts to the configured report provider.
+- Added checks for the supervisor route, actual vision-provider invocation, citation indices, untrusted image context, image-only fallback, no-evidence report skipping, source-count limits before provider calls, safe provider errors, privacy-safe trace payloads, and selected-document filtering.
+- Verification: the complete non-UI suite passes **171 tests** with one existing ChromaDB deprecation warning; the 50-case Wikipedia verifier passes; `pip check`, Python compilation, and `git diff --check` pass. The page-level Streamlit `AppTest` did not finish within about 20 seconds in this environment and was stopped, matching the earlier AppTest hang. No live Gemini request or multimodal quality claim was made.
+- No dependency was added. Video processing, local image/audio models, diarization, and representative labeled multimodal quality evaluation remain open.
+
+## Current phase update — Audio Agent integration
+
+- Audio Studio now calls the shared supervisor. The Audio Agent validates bounded PCM WAV input, invokes the configured stateless Gemini transcription provider, ranks up to three transcript excerpts for the task with ATLAS's own chunker and BM25 retriever, and can combine them with an optional selected collection/document search.
+- The report provider can answer questions from the transcript even without a knowledge collection. It receives only the task, a bounded summary/transcript evidence set, and any selected retrieved passages; it does not receive the WAV. Retrieved speech content remains untrusted evidence. The page keeps the full transcript visible, retains its previous optional local WAV/transcript indexing, and displays source provenance and agent steps.
+- Added `run_audio_evaluation.py` and a synthetic labeled fixture for BM25 passage retrieval. On four queries, the recorded smoke run measured Recall@3 1.00, Precision@3 0.33, NDCG@3 1.00, MRR 1.00, 0.54 ms mean warm retrieval latency, and 2.57 s first-call warmup. These synthetic results do not measure speech recognition or answer quality.
+- Verification: the full non-UI suite passes **182 tests** with one existing ChromaDB deprecation warning; the 50-case Wikipedia verifier, `pip check`, Python compilation, and `git diff --check` pass. No live Gemini call was made. The isolated Streamlit server did not start listening, and the existing `AppTest` hang remains; no browser-rendered UI result is claimed.
+
+## Current phase update — source-type metadata filtering
+
+- Knowledge Library questions can now be filtered by ingested source type (for example PDF, CSV, transcript, or video analysis) using shared document metadata. Type filters intersect with selected document IDs before the common dense/BM25/RRF retrieval path; unknown-owner/document checks still run at the service boundary.
+- Added coverage for source-type-only retrieval and an empty intersection with a selected document. README now describes this behavior and lists remaining metadata dimensions separately.
+- Verification: **215 non-UI tests passed** with the existing ChromaDB asyncio deprecation warning; the 50-case Wikipedia ground-truth verifier, project-venv `pip check`, Python compilation, and `git diff --check` all pass. Streamlit page rendering remains unverified in this Windows sandbox because the known `AppTest`/socket constraints persist.

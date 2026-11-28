@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "dataset_id": "atlas-audio-transcript-retrieval-smoke-v1",
+  "dataset_sha256": "a2772186507d25ce89a297d5b733bb0111d192bc53835913548d7750dccb11b4",
+  "dataset_description": "Synthetic transcript passages with hand-labeled relevant excerpts for checking BM25 metrics. This is not a representative audio corpus or recognition benchmark.",
+  "retriever": "BM25",
+  "query_count": 4,
+  "passage_count": 20,
+  "retrieval_k": 3,
+  "repeats_per_query": 3,
+  "metrics": {
+    "recall@3": 1.0,
+    "precision@3": 0.3333,
+    "ndcg@3": 1.0,
+    "mrr": 1.0
+  },
+  "warmup_ms": 2566.85,
+  "latency": {
+    "n": 12,
+    "mean_ms": 0.54,
+    "median_ms": 0.5,
+    "p95_ms": 0.71
+  },
+  "per_query": [
+    {
+      "query_id": "bm25-term-weighting",
+      "ranked_passage_ids": [
+        "bm25",
+        "dense",
+        "chunking"
+      ],
+      "relevant_passage_ids": [
+        "bm25"
+      ],
+      "recall@3": 1.0,
+      "precision@3": 0.3333333333333333,
+      "ndcg@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "dense-semantic-search",
+      "ranked_passage_ids": [
+        "dense",
+        "bm25",
+        "chunking"
+      ],
+      "relevant_passage_ids": [
+        "dense"
+      ],
+      "recall@3": 1.0,
+      "precision@3": 0.3333333333333333,
+      "ndcg@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "recursive-transcript-chunking",
+      "ranked_passage_ids": [
+        "chunking",
+        "bm25",
+        "dense"
+      ],
+      "relevant_passage_ids": [
+        "chunking"
+      ],
+      "recall@3": 1.0,
+      "precision@3": 0.3333333333333333,
+      "ndcg@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "query_id": "audio-format-and-api",
+      "ranked_passage_ids": [
+        "transcription",
+        "bm25",
+        "dense"
+      ],
+      "relevant_passage_ids": [
+        "transcription"
+      ],
+      "recall@3": 1.0,
+      "precision@3": 0.3333333333333333,
+      "ndcg@3": 1.0,
+      "mrr": 1.0
+    }
+  ],
+  "measured_at": "2026-11-28T01:21:00+00:00",
+  "limitations": [
+    "This synthetic smoke fixture is not a representative audio corpus; it validates the metric pipeline only.",
+    "This evaluates BM25 passage ranking, not speech recognition accuracy, answer correctness, or citation faithfulness.",
+    "The evaluation passages are already segmented; production transcript chunking is exercised separately by the Audio Agent tests."
+  ]
+}

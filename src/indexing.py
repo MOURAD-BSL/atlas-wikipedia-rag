@@ -11,7 +11,7 @@ from typing import Any
 
 from .chunking import Chunk, ChunkConfig
 from .config import COLLECTION_NAME
-from .embeddings import Embedder, resolve_spec, rss_mb
+from .embeddings import EmbeddingProvider, resolve_spec, rss_mb
 
 MANIFEST_NAME = "manifest.json"
 SCHEMA_VERSION = 2
@@ -46,7 +46,7 @@ def _close_persistent_clients() -> None:
 
 def create_index(
     chunks: list[Chunk],
-    embedder: Embedder,
+    embedder: EmbeddingProvider,
     path: Path,
     chunk_config: ChunkConfig,
     *,
